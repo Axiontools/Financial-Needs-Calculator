@@ -1,0 +1,3783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXION — Private Wealth &amp; Family Legacy Architect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           AXION SWISS PRIVATE BANKING & FAMILY OFFICE DESIGN SYSTEM
+           - Warm Alabaster Canvas:             #F7F5F0
+           - Pure Ivory Card Surface:           #FCFBF9
+           - Midnight Obsidian Ink:             #111827
+           - Heritage British Racing Emerald:   #0E3B2E (Deep: #08261D, Tint: #EFF5F2)
+           - Brushed Champagne Gold:            #9A7B3E (Deep: #7C612D, Tint: #FAF6EE)
+           - Strictly Zero Orange Colors
+           ========================================================================== */
+        :root {
+            --bg-canvas: #F7F5F0;
+            --bg-surface: #FCFBF9;
+            --bg-white: #FFFFFF;
+            --bg-stone: #EFECE4;
+            --border-hairline: #E5E0D5;
+            --border-control: #D4CEC0;
+
+            --ink-obsidian: #111827;
+            --ink-secondary: #4B5563;
+            --ink-muted: #6B7280;
+
+            --emerald-primary: #0E3B2E;
+            --emerald-deep: #08261D;
+            --emerald-mid: #165946;
+            --emerald-tint: #EFF5F2;
+            --emerald-border: #BDD4CB;
+
+            --gold-accent: #9A7B3E;
+            --gold-deep: #7C612D;
+            --gold-tint: #FAF6EE;
+            --gold-border: #DFCFA8;
+
+            --crimson-ink: #881337;
+            --crimson-tint: #FFF1F4;
+            --crimson-border: #FECDD3;
+
+            --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            --shadow-card: 0 2px 14px -2px rgba(17, 24, 39, 0.045), 0 1px 3px 0 rgba(17, 24, 39, 0.025);
+            --shadow-featured: 0 12px 28px -6px rgba(14, 59, 46, 0.11), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+            --shadow-modal: 0 24px 56px -12px rgba(17, 24, 39, 0.34);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background-color: var(--bg-canvas);
+            color: var(--ink-obsidian);
+            font-family: var(--font-body);
+            font-size: 15.5px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Strict Tabular Lining Numerals across all numbers, metrics, inputs & tables */
+        .num,
+        input,
+        select,
+        .kpi-val,
+        .compare-val,
+        .pill-badge,
+        .terbaca-badge,
+        table td,
+        table th {
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 640px) {
+            .shell {
+                padding: 0 14px;
+            }
+        }
+
+        .eyebrow {
+            font-family: var(--font-display);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-secondary);
+            line-height: 1.35;
+        }
+
+        /* ==========================================================================
+           TOP PRIVATE BANKING BRAND HEADER
+           ========================================================================== */
+        .top-header {
+            background: rgba(252, 251, 249, 0.97);
+            border-bottom: 1px solid var(--border-hairline);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(10px);
+        }
+
+        .top-header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            height: 46px;
+            width: auto;
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .brand-logo {
+                height: 40px;
+            }
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--border-hairline);
+        }
+
+        .brand-subtitle {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink-obsidian);
+            letter-spacing: -0.01em;
+        }
+
+        .brand-subcaption {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold-deep);
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 780px) {
+            .brand-divider,
+            .brand-title-stack {
+                display: none;
+            }
+        }
+
+        .btn-reset {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-control);
+            background: var(--bg-white);
+            color: var(--ink-obsidian);
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .btn-reset:hover {
+            background: var(--bg-stone);
+            border-color: var(--ink-obsidian);
+        }
+
+        /* ==========================================================================
+           COMPACT SESSION INPUTS BAR (3 SESSION INPUTS: NAMA KLIEN, USIA, KONSULTAN)
+           ========================================================================== */
+        .session-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .session-bar-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.7fr 1.3fr;
+            gap: 14px;
+            align-items: end;
+        }
+
+        @media (max-width: 820px) {
+            .session-bar-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .session-bar-grid .field-group:last-child {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .session-bar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           MOBILE & TABLET ERGONOMIC CONTROLS (16PX FONT, >=48PX TOUCH TARGETS)
+           ========================================================================== */
+        .field-group {
+            min-width: 0;
+        }
+
+        .field-label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-obsidian);
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .field-helper {
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--ink-secondary);
+            margin-top: 6px;
+        }
+
+        .control-input {
+            width: 100%;
+            min-height: 48px;
+            background: var(--bg-canvas);
+            border: 1.5px solid var(--border-control);
+            border-radius: 11px;
+            padding: 10px 14px;
+            font-family: var(--font-body);
+            font-size: 16px; /* Prevents iOS Safari zoom on tap */
+            font-weight: 600;
+            color: var(--ink-obsidian);
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .control-input:focus {
+            background: var(--bg-white);
+            border-color: var(--emerald-primary);
+            box-shadow: 0 0 0 3px rgba(14, 59, 46, 0.12);
+        }
+
+        .currency-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-prefix {
+            position: absolute;
+            left: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            pointer-events: none;
+        }
+
+        .currency-wrap .control-input {
+            padding-left: 42px;
+        }
+
+        /* Live Rupiah Readout Badge beneath every currency input */
+        .terbaca-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--gold-tint);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-deep);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            max-width: 100%;
+            word-break: break-word;
+        }
+
+        /* ==========================================================================
+           HORIZONTAL SCROLLABLE MODULE NAVIGATION TABS (01 TO 05)
+           ========================================================================== */
+        .tabs-wrapper {
+            margin-top: 16px;
+            background: var(--bg-stone);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 6px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+        }
+
+        .tabs-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: max-content;
+        }
+
+        .tab-btn {
+            scroll-snap-align: start;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-secondary);
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--ink-obsidian);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .tab-btn.is-active {
+            background: var(--emerald-primary);
+            color: #FCFBF9;
+            border-color: var(--emerald-deep);
+            box-shadow: 0 3px 10px rgba(14, 59, 46, 0.18);
+        }
+
+        .tab-num-tag {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(17, 24, 39, 0.08);
+            color: inherit;
+        }
+
+        .tab-btn.is-active .tab-num-tag {
+            background: rgba(250, 246, 238, 0.18);
+            color: #DFCFA8;
+        }
+
+        /* ==========================================================================
+           MODULE WORKSPACE LAYOUT (1 COL <1024PX, 2 COL >=1024PX)
+           ========================================================================== */
+        .module-section {
+            display: none;
+            margin-top: 18px;
+            margin-bottom: 48px;
+        }
+
+        .module-section.is-active {
+            display: block;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: 400px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1023px) {
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            min-width: 0;
+        }
+
+        @media (max-width: 640px) {
+            .card-panel {
+                padding: 18px 16px;
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            color: var(--ink-obsidian);
+            line-height: 1.3;
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 460px) {
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Framing Advisory Banner (used in Module 02) */
+        .framing-banner {
+            background: var(--emerald-tint);
+            border: 1px solid var(--emerald-border);
+            border-left: 4px solid var(--emerald-primary);
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--ink-obsidian);
+        }
+
+        .framing-banner strong {
+            color: var(--emerald-primary);
+        }
+
+        /* KPI & Summary Cards */
+        .kpi-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .kpi-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 767px) {
+            .kpi-grid-2,
+            .kpi-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-card {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 16px 18px;
+            min-width: 0;
+        }
+
+        .kpi-card.is-gold {
+            background: var(--gold-tint);
+            border: 1.5px solid var(--gold-border);
+        }
+
+        .kpi-card.is-emerald {
+            background: var(--emerald-tint);
+            border: 1.5px solid var(--emerald-border);
+        }
+
+        .kpi-val {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 4.2vw, 1.55rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            color: var(--ink-obsidian);
+            margin: 6px 0 4px;
+            word-break: break-word;
+        }
+
+        .kpi-card.is-gold .kpi-val {
+            color: var(--gold-deep);
+        }
+
+        .kpi-card.is-emerald .kpi-val {
+            color: var(--emerald-primary);
+        }
+
+        .kpi-note {
+            font-size: 13.5px;
+            color: var(--ink-secondary);
+            line-height: 1.45;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--gold-tint);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-deep);
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           RUNWAY METER BOX (MODULES 01 & 02)
+           ========================================================================== */
+        .runway-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 6px;
+        }
+
+        .runway-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .runway-big-num {
+            font-family: var(--font-display);
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--emerald-primary);
+        }
+
+        .runway-track {
+            width: 100%;
+            height: 16px;
+            background: #E5E0D5;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .runway-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .runway-legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .gap-pill-crimson {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--crimson-tint);
+            border: 1px solid var(--crimson-border);
+            color: var(--crimson-ink);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .gap-pill-emerald {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--emerald-tint);
+            border: 1px solid var(--emerald-border);
+            color: var(--emerald-primary);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           INTERACTIVE RETINA CANVAS CHARTS (MODULES 02 & 05)
+           ========================================================================== */
+        .chart-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .chart-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .chart-heading {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink-obsidian);
+        }
+
+        .chart-subhint {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gold-deep);
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 270px;
+        }
+
+        .canvas-container canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .chart-readout-strip {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 11px;
+            background: var(--bg-white);
+            border: 1.5px solid var(--gold-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .readout-label {
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--emerald-primary);
+        }
+
+        .readout-detail {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-obsidian);
+        }
+
+        /* ==========================================================================
+           MODULE 03: MIDNIGHT OBSIDIAN & CHAMPAGNE GOLD ACCUMULATION CALLOUT
+           ========================================================================== */
+        .obsidian-callout {
+            background: var(--ink-obsidian);
+            color: #FCFBF9;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 8px;
+            border: 1px solid #1F2937;
+        }
+
+        .obsidian-callout-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .obsidian-callout-val {
+            font-family: var(--font-display);
+            font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+            font-weight: 800;
+            color: #E5D1A4;
+        }
+
+        .obsidian-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        @media (max-width: 540px) {
+            .obsidian-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .obsidian-sub-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 11px 13px;
+        }
+
+        /* ==========================================================================
+           MODULE 04: 3 FAMILY GOALS ARCHITECT WITH ACTIVE/INACTIVE SWITCH
+           ========================================================================== */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 1080px) {
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .goal-card {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: opacity 0.2s ease, border-color 0.2s ease;
+        }
+
+        .goal-card.is-inactive {
+            opacity: 0.56;
+            background: var(--bg-canvas);
+        }
+
+        .goal-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .goal-card-title {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--ink-obsidian);
+            line-height: 1.3;
+        }
+
+        .goal-switch-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 36px;
+            cursor: pointer;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .goal-switch-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .goal-switch-track {
+            position: relative;
+            width: 46px;
+            height: 26px;
+            border-radius: 999px;
+            background: #D4CEC0;
+            transition: background-color 0.18s ease;
+        }
+
+        .goal-switch-track::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s ease;
+        }
+
+        .goal-switch-input:checked + .goal-switch-track {
+            background: var(--emerald-primary);
+        }
+
+        .goal-switch-input:checked + .goal-switch-track::after {
+            transform: translateX(20px);
+        }
+
+        .goal-switch-text {
+            font-family: var(--font-display);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+        }
+
+        .goal-result-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .goal-stat-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .goal-stat-row strong {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--ink-obsidian);
+            text-align: right;
+        }
+
+        /* ==========================================================================
+           MODULE 05: SUKSESI & WARISAN ANAK (4 STREAMLINED INPUTS)
+           ========================================================================== */
+        .audit-dashed-box {
+            background: var(--bg-canvas);
+            border: 1.5px dashed var(--border-control);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .compare-stack {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            gap: 12px;
+            align-items: stretch;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 639px) {
+            .compare-stack {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-box {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 15px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .compare-box.is-featured {
+            background: var(--bg-white);
+            border: 2px solid var(--emerald-primary);
+            box-shadow: var(--shadow-featured);
+        }
+
+        .compare-val {
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 4.3vw, 1.6rem);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--ink-obsidian);
+            margin: 8px 0 6px;
+            word-break: break-word;
+        }
+
+        .compare-box.is-featured .compare-val {
+            color: var(--emerald-primary);
+        }
+
+        .multiplier-center-pill {
+            align-self: center;
+            justify-self: center;
+            background: var(--gold-tint);
+            border: 1.5px solid var(--gold-border);
+            color: var(--gold-deep);
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 800;
+            padding: 9px 16px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .risk-banner {
+            margin-top: 14px;
+            padding: 11px 13px;
+            border-radius: 10px;
+            background: var(--crimson-tint);
+            border: 1px solid var(--crimson-border);
+            color: var(--crimson-ink);
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .guarantee-banner {
+            margin-top: 14px;
+            padding: 11px 13px;
+            border-radius: 10px;
+            background: var(--emerald-tint);
+            border: 1px solid var(--emerald-border);
+            color: var(--emerald-primary);
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        /* ==========================================================================
+           DEDICATED PER-MODULE PDF PRINT, PREVIEW MODAL, WHATSAPP & THUMB NAV
+           ========================================================================== */
+        .module-export-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-top: 18px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .export-bar-meta {
+            flex: 1 1 240px;
+        }
+
+        .export-bar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex: 2 1 420px;
+        }
+
+        .btn-pdf-direct {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--emerald-primary);
+            border: 1.5px solid var(--emerald-primary);
+            color: #FCFBF9;
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.16s ease;
+            flex: 1 1 190px;
+        }
+
+        .btn-pdf-direct:hover {
+            background: var(--emerald-deep);
+        }
+
+        .btn-pdf-preview {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--gold-tint);
+            border: 1.5px solid var(--gold-border);
+            color: var(--gold-deep);
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            flex: 1 1 175px;
+        }
+
+        .btn-pdf-preview:hover {
+            background: #F4ECD8;
+            border-color: var(--gold-accent);
+        }
+
+        .btn-wa-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--ink-obsidian);
+            border: 1.5px solid var(--ink-obsidian);
+            color: #FCFBF9;
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.16s ease;
+            flex: 1 1 185px;
+        }
+
+        .btn-wa-copy:hover {
+            background: #1F2937;
+        }
+
+        .thumb-nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .btn-thumb-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            flex: 1 1 200px;
+        }
+
+        .btn-thumb-prev {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-control);
+            color: var(--ink-obsidian);
+        }
+
+        .btn-thumb-prev:hover {
+            background: var(--bg-stone);
+        }
+
+        .btn-thumb-next {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--emerald-primary);
+            color: var(--emerald-primary);
+        }
+
+        .btn-thumb-next:hover {
+            background: var(--emerald-tint);
+        }
+
+        /* ==========================================================================
+           SINGLE-MODULE A4 PDF MEMORANDUM PREVIEW MODAL
+           ========================================================================== */
+        .memo-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.68);
+            backdrop-filter: blur(5px);
+            z-index: 70;
+            overflow-y: auto;
+            padding: 20px 14px;
+        }
+
+        .memo-modal-backdrop.is-open {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .memo-modal-dialog {
+            width: 100%;
+            max-width: 840px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 18px;
+            box-shadow: var(--shadow-modal);
+            overflow: hidden;
+            margin: auto;
+        }
+
+        .memo-modal-toolbar {
+            background: var(--ink-obsidian);
+            color: #FCFBF9;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .memo-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-modal-print {
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: var(--emerald-primary);
+            border: 1px solid var(--emerald-border);
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-modal-close {
+            min-height: 44px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .memo-modal-body {
+            padding: 22px;
+        }
+
+        @media (max-width: 640px) {
+            .memo-modal-body {
+                padding: 12px;
+            }
+        }
+
+        /* ==========================================================================
+           BESPOKE SINGLE-MODULE A4 SWISS PRIVATE BANKING MEMORANDUM SHEET
+           ========================================================================== */
+        .a4-memo-sheet {
+            background: #FFFFFF;
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 32px;
+            color: var(--ink-obsidian);
+        }
+
+        @media (max-width: 640px) {
+            .a4-memo-sheet {
+                padding: 18px 14px;
+            }
+        }
+
+        .memo-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--emerald-primary);
+            margin-bottom: 18px;
+        }
+
+        .memo-client-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 680px) {
+            .memo-client-strip {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .memo-section-box {
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            background: #FFFFFF;
+        }
+
+        .memo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .memo-table th,
+        .memo-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--border-hairline);
+            font-size: 13.5px;
+            text-align: left;
+        }
+
+        .memo-table th {
+            font-family: var(--font-display);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-secondary);
+            background: var(--bg-canvas);
+        }
+
+        .memo-table td.val-col {
+            text-align: right;
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--ink-obsidian);
+        }
+
+        .memo-table tr.is-highlight-row td {
+            background: var(--emerald-tint);
+            color: var(--emerald-primary);
+            font-weight: 800;
+            border-bottom: 1.5px solid var(--emerald-border);
+        }
+
+        .memo-recommendation-box {
+            background: var(--gold-tint);
+            border: 1px solid var(--gold-border);
+            border-left: 4px solid var(--gold-accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .memo-signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 540px) {
+            .memo-signatures {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .memo-sig-card {
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            padding: 12px 14px;
+            background: var(--bg-canvas);
+        }
+
+        .memo-sig-space {
+            height: 44px;
+            border-bottom: 1px dashed var(--border-control);
+            margin-bottom: 8px;
+        }
+
+        .memo-footer {
+            margin-top: 16px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-hairline);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--ink-secondary);
+        }
+
+        /* Hidden Dedicated Print Mount (Revealed ONLY during @media print) */
+        #printMemoMount {
+            display: none;
+        }
+
+        /* Toast Confirmation */
+        .toast-banner {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--ink-obsidian);
+            color: #FCFBF9;
+            border: 1px solid var(--gold-accent);
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 12px 28px rgba(17, 24, 39, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 90;
+            text-align: center;
+            max-width: 92vw;
+        }
+
+        .toast-banner.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================================
+           CLEAN SINGLE-PAGE A4 PRINT STYLESHEET (@media print)
+           Prints ONLY the active single-module memorandum in #printMemoMount
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            html, body {
+                background: #FFFFFF !important;
+                font-size: 10.5pt;
+            }
+            #appShell,
+            #memoModalBackdrop,
+            #toastBanner {
+                display: none !important;
+            }
+            #printMemoMount {
+                display: block !important;
+                width: 100%;
+            }
+            #printMemoMount .a4-memo-sheet {
+                border: none !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+            .memo-client-strip {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            }
+            .memo-signatures {
+                grid-template-columns: 1fr 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         MAIN APPLICATION SHELL (#appShell)
+         ====================================================================== -->
+    <div id="appShell">
+        <!-- Top Private Banking Brand Header -->
+        <header class="top-header">
+            <div class="shell top-header-inner">
+                <div class="brand-cluster">
+                    <!-- Official AX/ON Vector SVG Logo (Obsidian + Brushed Champagne Gold Slash) -->
+                    <svg class="brand-logo" viewBox="0 0 360 115" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AX/ON — Where Dreams Find Home">
+                        <path d="M12 76L36 14H50L74 76H60L43 30L26 76H12Z" fill="#111827"/>
+                        <path d="M80 14H95L112 38L129 14H144L120 45L146 76H131L112 52L93 76H78L104 45L80 14Z" fill="#111827"/>
+                        <path d="M174 6H188L161 88H147L174 6Z" fill="#9A7B3E"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M227 12C207.67 12 192 26.7746 192 45C192 63.2254 207.67 78 227 78C246.33 78 262 63.2254 262 45C262 26.7746 246.33 12 227 12ZM227 24C214.85 24 205 33.402 205 45C205 56.598 214.85 66 227 66C239.15 66 249 56.598 249 45C249 33.402 239.15 24 227 24Z" fill="#111827"/>
+                        <path d="M276 76V14H289L324 56V14H337V76H324L289 34V76H276Z" fill="#111827"/>
+                        <text x="175" y="106" text-anchor="middle" fill="#0E3B2E" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="0.8">Where Dreams Find Home</text>
+                    </svg>
+
+                    <div class="brand-divider" aria-hidden="true"></div>
+                    <div class="brand-title-stack">
+                        <div class="brand-subtitle">AXION — Private Wealth &amp; Family Legacy Architect</div>
+                        <div class="brand-subcaption">Where Dreams Find Home &mdash; Private Wealth &amp; Family Legacy Architect</div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-reset" onclick="resetAllDefaults()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    <span>Reset Data</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="shell">
+            <!-- 3 Compact Session Inputs: Nama Klien, Usia Klien, Nama Konsultan AXION -->
+            <section class="session-bar" aria-label="Identitas Sesi Konsultasi">
+                <div class="session-bar-grid">
+                    <div class="field-group">
+                        <label class="field-label" for="clientName">Nama Klien</label>
+                        <input id="clientName" type="text" class="control-input" value="Bapak Andi Pratama" oninput="recalculateAll()">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="clientAge">Usia Klien (Thn)</label>
+                        <input id="clientAge" type="number" inputmode="numeric" class="control-input num" min="20" max="65" value="35" oninput="recalculateAll()">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="advisorName">Nama Konsultan AXION</label>
+                        <input id="advisorName" type="text" class="control-input" value="Konsultan AXION" oninput="recalculateAll()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Horizontal Scrollable Module Navigation Tabs (01 to 05) -->
+            <nav class="tabs-wrapper" aria-label="Navigasi Modul Konsultasi">
+                <div class="tabs-row" role="tablist">
+                    <button type="button" id="tabBtn1" class="tab-btn is-active" role="tab" aria-selected="true" onclick="switchTab(1)">
+                        <span class="tab-num-tag num">01</span>
+                        <span>Keberlanjutan Keluarga</span>
+                    </button>
+                    <button type="button" id="tabBtn2" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(2)">
+                        <span class="tab-num-tag num">02</span>
+                        <span>Kesehatan Kritis</span>
+                    </button>
+                    <button type="button" id="tabBtn3" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(3)">
+                        <span class="tab-num-tag num">03</span>
+                        <span>Kemandirian Pensiun</span>
+                    </button>
+                    <button type="button" id="tabBtn4" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(4)">
+                        <span class="tab-num-tag num">04</span>
+                        <span>Peta Tujuan Keluarga</span>
+                    </button>
+                    <button type="button" id="tabBtn5" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(5)">
+                        <span class="tab-num-tag num">05</span>
+                        <span>Warisan Anak</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- ==============================================================
+                 MODULE 01: KEBERLANJUTAN KELUARGA
+                 ============================================================== -->
+            <section id="mod-1" class="module-section is-active" aria-label="Modul 01 Keberlanjutan Keluarga">
+                <div class="module-grid">
+                    <aside class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">01. Parameter Keberlanjutan Keluarga</h2>
+                        </div>
+                        <div class="form-stack">
+                            <div class="field-group">
+                                <label class="field-label" for="m1Living">Biaya Hidup Bulanan Keluarga (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m1Living" type="text" inputmode="numeric" class="control-input num" value="15.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m1LivingReadout" class="terbaca-badge">Terbaca: Rp 15.000.000 (15,00 Juta)</div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="m1Years">Lama Tahun Keluarga Bertahan</label>
+                                    <input id="m1Years" type="number" inputmode="numeric" class="control-input num" min="1" max="25" value="5" oninput="recalculateAll()">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="m1Inf">Asumsi Inflasi Biaya Hidup (%/Thn)</label>
+                                    <input id="m1Inf" type="number" inputmode="decimal" class="control-input num" min="0" max="15" step="0.5" value="5.5" oninput="recalculateAll()">
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m1Debt">Total Sisa Pokok Utang Tanpa Proteksi Jiwa (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m1Debt" type="text" inputmode="numeric" class="control-input num" value="0" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m1DebtReadout" class="terbaca-badge">Terbaca: Rp 0</div>
+                                <p class="field-helper">Kewajiban non-AJK di luar KPR atau pinjaman yang sudah ter-cover asuransi jiwa bank.</p>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m1ExistingLife">UP Jiwa yang Sudah Dimiliki (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m1ExistingLife" type="text" inputmode="numeric" class="control-input num" value="500.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m1ExistingLifeReadout" class="terbaca-badge">Terbaca: Rp 500.000.000 (500,00 Juta)</div>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m1Liquid">Tabungan / Aset Likuid (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m1Liquid" type="text" inputmode="numeric" class="control-input num" value="150.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m1LiquidReadout" class="terbaca-badge">Terbaca: Rp 150.000.000 (150,00 Juta)</div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Audit Proteksi &amp; Daya Tahan Keluarga</h2>
+                            <span id="m1HorizonPill" class="pill-badge">Masa Transisi 5 Tahun</span>
+                        </div>
+
+                        <div class="kpi-grid-3">
+                            <div class="kpi-card">
+                                <div class="eyebrow">TOTAL KEBUTUHAN DANA KELUARGA</div>
+                                <div id="m1TotalNeed" class="kpi-val num">Rp 1.004.596.450</div>
+                                <div class="kpi-note">Biaya hidup terinflasi + pelunasan utang</div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="eyebrow">PROTEKSI &amp; DANA TERSEDIA</div>
+                                <div id="m1TotalAvail" class="kpi-val num">Rp 650.000.000</div>
+                                <div class="kpi-note">UP Jiwa lama + tabungan likuid</div>
+                            </div>
+
+                            <div class="kpi-card is-gold">
+                                <div class="eyebrow" style="color:var(--gold-deep);">KEKURANGAN PROTEKSI JIWA</div>
+                                <div id="m1Gap" class="kpi-val num">Rp 354.596.450</div>
+                                <div class="kpi-note">Rekomendasi UP Jiwa baru</div>
+                            </div>
+                        </div>
+
+                        <div class="runway-box">
+                            <div class="runway-header">
+                                <span class="eyebrow" style="color:var(--ink-obsidian);">FAMILY RUNWAY METER (DAYA TAHAN KELUARGA)</span>
+                                <span id="m1RunwayText" class="runway-big-num num">43,3 Bulan</span>
+                            </div>
+                            <div class="runway-track">
+                                <div id="m1RunwayFill" class="runway-fill" style="width:72%; background:#0E3B2E;"></div>
+                            </div>
+                            <p id="m1RunwayNote" class="kpi-note">
+                                Setelah pelunasan sisa utang, dana tersedia saat ini mampu membiayai kebutuhan rutin keluarga selama <strong>43,3 bulan</strong> dari target <strong>60 bulan</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated Single-Module Export Bar -->
+                <div class="module-export-bar">
+                    <div class="export-bar-meta">
+                        <div class="eyebrow" style="color:var(--emerald-primary);">LAPORAN KHUSUS MODUL 01</div>
+                        <div style="font-size:13.5px; color:var(--ink-secondary); margin-top:2px;">Cetak atau kirim ringkasan <strong>Keberlanjutan Keluarga</strong> saja (1 halaman A4).</div>
+                    </div>
+                    <div class="export-bar-actions">
+                        <button type="button" class="btn-pdf-direct" onclick="printSingleModule(1)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>Cetak / Simpan PDF Modul Ini</span>
+                        </button>
+                        <button type="button" class="btn-pdf-preview" onclick="openSingleModuleModal(1)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Pratinjau Memo PDF</span>
+                        </button>
+                        <button type="button" class="btn-wa-copy" onclick="copySingleModuleWhatsApp(1)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Salin Ringkasan WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="thumb-nav-row">
+                    <button type="button" class="btn-thumb-nav btn-thumb-next" onclick="switchTab(2)">
+                        <span>Lanjut Modul Berikutnya &rarr;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 MODULE 02: KETAHANAN PENGHASILAN SAAT SAKIT KRITIS
+                 ============================================================== -->
+            <section id="mod-2" class="module-section" aria-label="Modul 02 Ketahanan Penghasilan Saat Sakit Kritis">
+                <div class="module-grid">
+                    <aside class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">02. Parameter Ketahanan Penghasilan Kritis</h2>
+                        </div>
+
+                        <div class="form-stack">
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="m2ProjAge">Usia Proyeksi Risiko Sakit Kritis (Thn)</label>
+                                    <input id="m2ProjAge" type="number" inputmode="numeric" class="control-input num" min="25" max="85" value="50" oninput="recalculateAll()">
+                                    <div id="m2YearsBadge" class="terbaca-badge">15 Tahun Lagi</div>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="m2RecoveryMonths">Target Masa Pemulihan / Tidak Produktif (Bln)</label>
+                                    <input id="m2RecoveryMonths" type="number" inputmode="numeric" class="control-input num" min="1" max="60" value="24" oninput="recalculateAll()">
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m2LivingToday">Kebutuhan Biaya Hidup Bulanan Keluarga Saat Ini (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m2LivingToday" type="text" inputmode="numeric" class="control-input num" value="15.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m2LivingTodayReadout" class="terbaca-badge">Terbaca: Rp 15.000.000 (15,00 Juta)</div>
+                                <p class="field-helper">Pengeluaran rutin keluarga (makan, cicilan, sekolah anak, tagihan) yang tetap berjalan meski tagihan RS dibayar asuransi kesehatan.</p>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m2LivingInf">Asumsi Inflasi Biaya Hidup (%/Thn)</label>
+                                <input id="m2LivingInf" type="number" inputmode="decimal" class="control-input num" min="0" max="20" step="0.5" value="5.5" oninput="recalculateAll()">
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m2ExistingCI">Santunan Tunai Sakit Kritis yang Sudah Dimiliki (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m2ExistingCI" type="text" inputmode="numeric" class="control-input num" value="250.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m2ExistingCIReadout" class="terbaca-badge">Terbaca: Rp 250.000.000 (250,00 Juta)</div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Ketahanan Penghasilan Saat Sakit Kritis</h2>
+                            <span id="m2HorizonPill" class="pill-badge">15 Tahun Lagi &bull; Usia 50 Thn</span>
+                        </div>
+
+                        <!-- Explicit Framing Banner: Hospital Bills Covered by Health Insurance -->
+                        <div class="framing-banner">
+                            <strong>Asumsi Dasar Konsultasi:</strong> Tagihan rumah sakit dan tindakan medis sudah dibiayai oleh <strong>Asuransi Kesehatan (Kartu Rawat Inap)</strong>. Simulasi ini mengukur berapa lama <strong>Santunan Tunai Sakit Kritis (Lump-Sum)</strong> mampu membiayai kebutuhan hidup keluarga saat penghasilan aktif berhenti selama masa pemulihan.
+                        </div>
+
+                        <!-- Top Comparison: Today Monthly Living Cost vs Purchasing Power at Risk Age -->
+                        <div class="kpi-grid-2">
+                            <div class="kpi-card">
+                                <div class="eyebrow">BIAYA HIDUP BULANAN SAAT INI</div>
+                                <div id="m2TodayMonthlyDisp" class="kpi-val num">Rp 15.000.000 / bln</div>
+                                <div class="kpi-note">Kebutuhan rutin keluarga hari ini</div>
+                            </div>
+
+                            <div class="kpi-card is-gold">
+                                <div id="m2RiskMonthlyLabel" class="eyebrow" style="color:var(--gold-deep);">DAYA BELI BIAYA HIDUP USIA 50 THN</div>
+                                <div id="m2RiskMonthlyDisp" class="kpi-val num">Rp 33.487.147 / bln</div>
+                                <div id="m2RiskMonthlyNote" class="kpi-note">Setara biaya hidup setelah inflasi 5,5%/thn selama 15 thn</div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Metrics: Total Recovery Living Cost Need vs CI Income Gap -->
+                        <div class="kpi-grid-2">
+                            <div class="kpi-card">
+                                <div id="m2TotalNeedLabel" class="eyebrow">TOTAL KEBUTUHAN DANA HIDUP (24 BLN)</div>
+                                <div id="m2TotalRecoveryNeed" class="kpi-val num">Rp 803.691.537</div>
+                                <div id="m2TotalNeedNote" class="kpi-note">24 bulan biaya hidup terinflasi selama pemulihan</div>
+                            </div>
+
+                            <div class="kpi-card is-emerald">
+                                <div class="eyebrow" style="color:var(--emerald-primary);">KEKURANGAN SANTUNAN TUNAI (CI INCOME GAP)</div>
+                                <div id="m2IncomeGap" class="kpi-val num">Rp 553.691.537</div>
+                                <div class="kpi-note">Tambahan santunan tunai sakit kritis yang dibutuhkan</div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Critical Illness Income Runway Meter -->
+                        <div class="runway-box">
+                            <div class="runway-header">
+                                <span class="eyebrow" style="color:var(--ink-obsidian);">DAYA TAHAN SANTUNAN TUNAI SAAT INI (CRITICAL ILLNESS INCOME RUNWAY)</span>
+                                <span id="m2RunwayBig" class="runway-big-num num">7,5 Bulan</span>
+                            </div>
+
+                            <div class="runway-legend-row">
+                                <span id="m2RunwayCompareLabel" class="num" style="color:var(--emerald-primary);">
+                                    Daya Tahan Santunan Saat Ini (7,5 Bln) vs Target Masa Pemulihan (24 Bln)
+                                </span>
+                                <span id="m2UncoveredBadge" class="gap-pill-crimson num">16,5 Bulan Tanpa Penghasilan</span>
+                            </div>
+
+                            <div class="runway-track">
+                                <div id="m2RunwayFill" class="runway-fill" style="width:31.1%; background:#9A7B3E;"></div>
+                            </div>
+
+                            <p id="m2RunwaySummaryNote" class="kpi-note">
+                                Dengan santunan tunai sakit kritis saat ini sebesar <strong>Rp 250.000.000</strong> dan biaya hidup <strong>Rp 33.487.147/bln</strong> di usia 50 tahun, dana tersebut hanya mencukupi kebutuhan keluarga selama <strong>7,5 bulan</strong>—menyisakan <strong>16,5 bulan tanpa penghasilan</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Interactive HTML5 Canvas Chart: Projected Recovery Needs vs Flat Existing CI Coverage -->
+                        <div class="chart-box">
+                            <div class="chart-top-bar">
+                                <span class="chart-heading">Erosi Daya Tahan Santunan Terhadap Inflasi (+5 s/d +20 Tahun)</span>
+                                <span class="chart-subhint">Ketuk / arahkan ke batang grafik</span>
+                            </div>
+                            <div class="canvas-container">
+                                <canvas id="ciChartCanvas"></canvas>
+                            </div>
+                            <div class="chart-readout-strip" role="status" aria-live="polite">
+                                <span id="ciReadoutTitle" class="readout-label">Proyeksi +15 Tahun (Usia 50 Thn)</span>
+                                <span id="ciReadoutDetail" class="readout-detail num">Kebutuhan: Rp 803,7 Jt | Santunan Bertahan: 7,5 Bulan (Celah 16,5 Bln)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated Single-Module Export Bar -->
+                <div class="module-export-bar">
+                    <div class="export-bar-meta">
+                        <div class="eyebrow" style="color:var(--emerald-primary);">LAPORAN KHUSUS MODUL 02</div>
+                        <div style="font-size:13.5px; color:var(--ink-secondary); margin-top:2px;">Cetak atau kirim ringkasan <strong>Ketahanan Penghasilan Sakit Kritis</strong> saja (1 halaman A4).</div>
+                    </div>
+                    <div class="export-bar-actions">
+                        <button type="button" class="btn-pdf-direct" onclick="printSingleModule(2)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>Cetak / Simpan PDF Modul Ini</span>
+                        </button>
+                        <button type="button" class="btn-pdf-preview" onclick="openSingleModuleModal(2)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Pratinjau Memo PDF</span>
+                        </button>
+                        <button type="button" class="btn-wa-copy" onclick="copySingleModuleWhatsApp(2)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Salin Ringkasan WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="thumb-nav-row">
+                    <button type="button" class="btn-thumb-nav btn-thumb-prev" onclick="switchTab(1)">
+                        <span>&larr; Modul Sebelumnya</span>
+                    </button>
+                    <button type="button" class="btn-thumb-nav btn-thumb-next" onclick="switchTab(3)">
+                        <span>Lanjut Modul Berikutnya &rarr;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 MODULE 03: KEMANDIRIAN PENSIUN
+                 ============================================================== -->
+            <section id="mod-3" class="module-section" aria-label="Modul 03 Kemandirian Pensiun">
+                <div class="module-grid">
+                    <aside class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">03. Parameter Kemandirian Pensiun</h2>
+                        </div>
+                        <div class="form-stack">
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="m3RetireAge">Target Usia Pensiun (Thn)</label>
+                                    <input id="m3RetireAge" type="number" inputmode="numeric" class="control-input num" min="40" max="75" value="60" oninput="recalculateAll()">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="m3LifeExp">Usia Harapan Hidup (Thn)</label>
+                                    <input id="m3LifeExp" type="number" inputmode="numeric" class="control-input num" min="65" max="105" value="80" oninput="recalculateAll()">
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m3MonthlyDesired">Gaya Hidup Bulanan Diinginkan Nilai Hari Ini (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m3MonthlyDesired" type="text" inputmode="numeric" class="control-input num" value="15.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m3MonthlyDesiredReadout" class="terbaca-badge">Terbaca: Rp 15.000.000 (15,00 Juta)</div>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m3ExistingRetire">Dana Pensiun Sudah Terkumpul (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m3ExistingRetire" type="text" inputmode="numeric" class="control-input num" value="100.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m3ExistingRetireReadout" class="terbaca-badge">Terbaca: Rp 100.000.000 (100,00 Juta)</div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="m3InvReturn">Asumsi Imbal Hasil Investasi (%/Thn)</label>
+                                    <input id="m3InvReturn" type="number" inputmode="decimal" class="control-input num" min="1" max="20" step="0.5" value="7" oninput="recalculateAll()">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="m3Inf">Inflasi Biaya Hidup (%/Thn)</label>
+                                    <input id="m3Inf" type="number" inputmode="decimal" class="control-input num" min="0" max="15" step="0.5" value="5.5" oninput="recalculateAll()">
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Purchasing Power Illusion &amp; Kebutuhan Pensiun</h2>
+                            <span id="m3HorizonPill" class="pill-badge">Durasi Pensiun 20 Tahun (Usia 60–80)</span>
+                        </div>
+
+                        <div class="kpi-grid-2">
+                            <div class="kpi-card">
+                                <div class="eyebrow">GAYA HIDUP BULANAN HARI INI</div>
+                                <div id="m3TodayMonthlyDisp" class="kpi-val num">Rp 15.000.000 / bln</div>
+                                <div class="kpi-note">Nilai daya beli saat ini</div>
+                            </div>
+
+                            <div class="kpi-card is-gold">
+                                <div id="m3FutureMonthlyLabel" class="eyebrow" style="color:var(--gold-deep);">DAYA BELI SETARA USIA 60 THN</div>
+                                <div id="m3FutureMonthlyDisp" class="kpi-val num">Rp 57.200.885 / bln</div>
+                                <div id="m3FutureMonthlyNote" class="kpi-note">Kebutuhan bulanan setelah inflasi 25 thn lagi</div>
+                            </div>
+                        </div>
+
+                        <div class="kpi-grid-3">
+                            <div class="kpi-card">
+                                <div class="eyebrow">TOTAL CORPUS PENSIUN</div>
+                                <div id="m3TotalCorpus" class="kpi-val num">Rp 11.967.349.854</div>
+                                <div id="m3CorpusNote" class="kpi-note">Growing Annuity hingga usia 80 thn</div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="eyebrow">PROYEKSI DANA SAAT INI</div>
+                                <div id="m3FvExisting" class="kpi-val num">Rp 542.743.264</div>
+                                <div class="kpi-note">Nilai berkembang di usia pensiun</div>
+                            </div>
+
+                            <div class="kpi-card is-gold">
+                                <div class="eyebrow" style="color:var(--gold-deep);">KEKURANGAN DANA PENSIUN</div>
+                                <div id="m3Gap" class="kpi-val num">Rp 11.424.606.590</div>
+                                <div class="kpi-note">Retirement Gap bersih</div>
+                            </div>
+                        </div>
+
+                        <div class="obsidian-callout">
+                            <div class="obsidian-callout-top">
+                                <div>
+                                    <div class="eyebrow" style="color:#E5D1A4;">REKOMENDASI AKUMULASI BULANAN MULAI SEKARANG</div>
+                                    <div id="m3SinkingSub" style="font-size:14px; color:#D1D5DB; margin-top:4px;">Penyisihan rutin selama 25 tahun (300 bulan) masa produktif</div>
+                                </div>
+                                <div id="m3MonthlySinking" class="obsidian-callout-val num">Rp 14.590.033 / bln</div>
+                            </div>
+
+                            <div class="obsidian-breakdown">
+                                <div class="obsidian-sub-pill">
+                                    <div style="font-size:12px; color:#9CA3AF;">Total Pokok Setoran dari Kantong</div>
+                                    <div id="m3TotalPrincipalDisp" class="num" style="font-family:var(--font-display); font-size:15.5px; font-weight:800; color:#FFFFFF; margin-top:2px;">Rp 4.377.009.900</div>
+                                </div>
+                                <div class="obsidian-sub-pill">
+                                    <div style="font-size:12px; color:#9CA3AF;">Pertumbuhan Bunga Majemuk Investasi</div>
+                                    <div id="m3TotalGrowthDisp" class="num" style="font-family:var(--font-display); font-size:15.5px; font-weight:800; color:#A7F3D0; margin-top:2px;">+ Rp 7.047.596.690</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated Single-Module Export Bar -->
+                <div class="module-export-bar">
+                    <div class="export-bar-meta">
+                        <div class="eyebrow" style="color:var(--emerald-primary);">LAPORAN KHUSUS MODUL 03</div>
+                        <div style="font-size:13.5px; color:var(--ink-secondary); margin-top:2px;">Cetak atau kirim ringkasan <strong>Kemandirian Pensiun</strong> saja (1 halaman A4).</div>
+                    </div>
+                    <div class="export-bar-actions">
+                        <button type="button" class="btn-pdf-direct" onclick="printSingleModule(3)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>Cetak / Simpan PDF Modul Ini</span>
+                        </button>
+                        <button type="button" class="btn-pdf-preview" onclick="openSingleModuleModal(3)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Pratinjau Memo PDF</span>
+                        </button>
+                        <button type="button" class="btn-wa-copy" onclick="copySingleModuleWhatsApp(3)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Salin Ringkasan WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="thumb-nav-row">
+                    <button type="button" class="btn-thumb-nav btn-thumb-prev" onclick="switchTab(2)">
+                        <span>&larr; Modul Sebelumnya</span>
+                    </button>
+                    <button type="button" class="btn-thumb-nav btn-thumb-next" onclick="switchTab(4)">
+                        <span>Lanjut Modul Berikutnya &rarr;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 MODULE 04: PETA TUJUAN KEKAYAAN KELUARGA
+                 ============================================================== -->
+            <section id="mod-4" class="module-section" aria-label="Modul 04 Peta Tujuan Kekayaan Keluarga">
+                <div class="goals-grid">
+                    <!-- Goal 1: Pendidikan Kuliah Anak -->
+                    <div id="goalCard1" class="goal-card">
+                        <div class="form-stack">
+                            <div class="goal-card-header">
+                                <h3 class="goal-card-title">1. Pendidikan Kuliah Anak</h3>
+                                <label class="goal-switch-label" for="g1Active">
+                                    <input id="g1Active" type="checkbox" class="goal-switch-input" checked onchange="recalculateAll()">
+                                    <span class="goal-switch-track"></span>
+                                    <span id="g1StateText" class="goal-switch-text">Aktif</span>
+                                </label>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="g1Years">Target Tahun dari Sekarang</label>
+                                    <input id="g1Years" type="number" inputmode="numeric" class="control-input num" min="1" max="30" value="12" oninput="recalculateAll()">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="g1Inf">Asumsi Inflasi Tujuan (%/Thn)</label>
+                                    <input id="g1Inf" type="number" inputmode="decimal" class="control-input num" min="0" max="20" step="0.5" value="8.5" oninput="recalculateAll()">
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="g1Amount">Biaya Nilai Hari Ini (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="g1Amount" type="text" inputmode="numeric" class="control-input num" value="500.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="g1AmountReadout" class="terbaca-badge">Terbaca: Rp 500.000.000 (500,00 Juta)</div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="g1Existing">Dana Khusus Terkumpul (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="g1Existing" type="text" inputmode="numeric" class="control-input num" value="50.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="g1ExistingReadout" class="terbaca-badge">Terbaca: Rp 50.000.000 (50,00 Juta)</div>
+                            </div>
+                        </div>
+
+                        <div class="goal-result-box">
+                            <div class="goal-stat-row"><span>Future Value Target</span><strong id="g1Fv" class="num">Rp 1.330.806.100</strong></div>
+                            <div class="goal-stat-row"><span>Monthly Sinking Fund</span><strong id="g1Sinking" class="num" style="color:var(--emerald-primary);">Rp 5.661.343 / bln</strong></div>
+                            <div class="goal-stat-row"><span>Dual-Shield Protection UP</span><strong id="g1Shield" class="num" style="color:var(--gold-deep);">Rp 1.280.806.100</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Goal 2: Hunian / Pelunasan Properti -->
+                    <div id="goalCard2" class="goal-card">
+                        <div class="form-stack">
+                            <div class="goal-card-header">
+                                <h3 class="goal-card-title">2. Hunian / Pelunasan Properti</h3>
+                                <label class="goal-switch-label" for="g2Active">
+                                    <input id="g2Active" type="checkbox" class="goal-switch-input" checked onchange="recalculateAll()">
+                                    <span class="goal-switch-track"></span>
+                                    <span id="g2StateText" class="goal-switch-text">Aktif</span>
+                                </label>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="g2Years">Target Tahun dari Sekarang</label>
+                                    <input id="g2Years" type="number" inputmode="numeric" class="control-input num" min="1" max="30" value="8" oninput="recalculateAll()">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="g2Inf">Asumsi Inflasi Tujuan (%/Thn)</label>
+                                    <input id="g2Inf" type="number" inputmode="decimal" class="control-input num" min="0" max="20" step="0.5" value="5.5" oninput="recalculateAll()">
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="g2Amount">Biaya Nilai Hari Ini (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="g2Amount" type="text" inputmode="numeric" class="control-input num" value="400.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="g2AmountReadout" class="terbaca-badge">Terbaca: Rp 400.000.000 (400,00 Juta)</div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="g2Existing">Dana Khusus Terkumpul (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="g2Existing" type="text" inputmode="numeric" class="control-input num" value="0" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="g2ExistingReadout" class="terbaca-badge">Terbaca: Rp 0</div>
+                            </div>
+                        </div>
+
+                        <div class="goal-result-box">
+                            <div class="goal-stat-row"><span>Future Value Target</span><strong id="g2Fv" class="num">Rp 613.874.668</strong></div>
+                            <div class="goal-stat-row"><span>Monthly Sinking Fund</span><strong id="g2Sinking" class="num" style="color:var(--emerald-primary);">Rp 4.828.149 / bln</strong></div>
+                            <div class="goal-stat-row"><span>Dual-Shield Protection UP</span><strong id="g2Shield" class="num" style="color:var(--gold-deep);">Rp 613.874.668</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Goal 3: Cadangan Usaha / Impian Keluarga -->
+                    <div id="goalCard3" class="goal-card">
+                        <div class="form-stack">
+                            <div class="goal-card-header">
+                                <h3 class="goal-card-title">3. Cadangan Usaha / Impian Keluarga</h3>
+                                <label class="goal-switch-label" for="g3Active">
+                                    <input id="g3Active" type="checkbox" class="goal-switch-input" checked onchange="recalculateAll()">
+                                    <span class="goal-switch-track"></span>
+                                    <span id="g3StateText" class="goal-switch-text">Aktif</span>
+                                </label>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="field-group">
+                                    <label class="field-label" for="g3Years">Target Tahun dari Sekarang</label>
+                                    <input id="g3Years" type="number" inputmode="numeric" class="control-input num" min="1" max="30" value="10" oninput="recalculateAll()">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="g3Inf">Asumsi Inflasi Tujuan (%/Thn)</label>
+                                    <input id="g3Inf" type="number" inputmode="decimal" class="control-input num" min="0" max="20" step="0.5" value="5.5" oninput="recalculateAll()">
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="g3Amount">Biaya Nilai Hari Ini (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="g3Amount" type="text" inputmode="numeric" class="control-input num" value="300.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="g3AmountReadout" class="terbaca-badge">Terbaca: Rp 300.000.000 (300,00 Juta)</div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="g3Existing">Dana Khusus Terkumpul (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="g3Existing" type="text" inputmode="numeric" class="control-input num" value="0" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="g3ExistingReadout" class="terbaca-badge">Terbaca: Rp 0</div>
+                            </div>
+                        </div>
+
+                        <div class="goal-result-box">
+                            <div class="goal-stat-row"><span>Future Value Target</span><strong id="g3Fv" class="num">Rp 512.443.337</strong></div>
+                            <div class="goal-stat-row"><span>Monthly Sinking Fund</span><strong id="g3Sinking" class="num" style="color:var(--emerald-primary);">Rp 2.989.947 / bln</strong></div>
+                            <div class="goal-stat-row"><span>Dual-Shield Protection UP</span><strong id="g3Shield" class="num" style="color:var(--gold-deep);">Rp 512.443.337</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Ringkasan Peta Tujuan &amp; Dual-Shield Protection</h2>
+                        <span id="m4ActiveGoalsPill" class="pill-badge">3 Tujuan Aktif</span>
+                    </div>
+                    <div class="kpi-grid-3" style="margin-bottom:0;">
+                        <div class="kpi-card">
+                            <div class="eyebrow">TOTAL FUTURE VALUE TARGET</div>
+                            <div id="m4TotalFv" class="kpi-val num">Rp 2.457.124.105</div>
+                            <div class="kpi-note">Nilai terinflasi seluruh tujuan aktif</div>
+                        </div>
+                        <div class="kpi-card is-emerald">
+                            <div class="eyebrow" style="color:var(--emerald-primary);">TOTAL MONTHLY SINKING FUND</div>
+                            <div id="m4TotalSinking" class="kpi-val num">Rp 13.479.439 / bln</div>
+                            <div class="kpi-note">Akumulasi rutin sesuai imbal hasil investasi</div>
+                        </div>
+                        <div class="kpi-card is-gold">
+                            <div class="eyebrow" style="color:var(--gold-deep);">DUAL-SHIELD PROTECTION UP</div>
+                            <div id="m4TotalShield" class="kpi-val num">Rp 2.407.124.105</div>
+                            <div class="kpi-note">Menjamin tujuan terwujud jika risiko terjadi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated Single-Module Export Bar -->
+                <div class="module-export-bar">
+                    <div class="export-bar-meta">
+                        <div class="eyebrow" style="color:var(--emerald-primary);">LAPORAN KHUSUS MODUL 04</div>
+                        <div style="font-size:13.5px; color:var(--ink-secondary); margin-top:2px;">Cetak atau kirim ringkasan <strong>Peta Tujuan Keluarga</strong> saja (1 halaman A4).</div>
+                    </div>
+                    <div class="export-bar-actions">
+                        <button type="button" class="btn-pdf-direct" onclick="printSingleModule(4)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>Cetak / Simpan PDF Modul Ini</span>
+                        </button>
+                        <button type="button" class="btn-pdf-preview" onclick="openSingleModuleModal(4)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Pratinjau Memo PDF</span>
+                        </button>
+                        <button type="button" class="btn-wa-copy" onclick="copySingleModuleWhatsApp(4)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Salin Ringkasan WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="thumb-nav-row">
+                    <button type="button" class="btn-thumb-nav btn-thumb-prev" onclick="switchTab(3)">
+                        <span>&larr; Modul Sebelumnya</span>
+                    </button>
+                    <button type="button" class="btn-thumb-nav btn-thumb-next" onclick="switchTab(5)">
+                        <span>Lanjut Modul Berikutnya &rarr;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 MODULE 05: SUKSESI & WARISAN ANAK (4 STREAMLINED INPUTS)
+                 ============================================================== -->
+            <section id="mod-5" class="module-section" aria-label="Modul 05 Suksesi dan Warisan Anak">
+                <div class="module-grid">
+                    <aside class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">05. Parameter Suksesi &amp; Warisan Anak</h2>
+                        </div>
+
+                        <div class="form-stack">
+                            <div class="field-group">
+                                <label class="field-label" for="m5Kids">Jumlah Anak</label>
+                                <select id="m5Kids" class="control-input num" onchange="recalculateAll()">
+                                    <option value="1">1 Anak</option>
+                                    <option value="2" selected>2 Anak</option>
+                                    <option value="3">3 Anak</option>
+                                    <option value="4">4 Anak</option>
+                                    <option value="5">5 Anak</option>
+                                    <option value="6">6 Anak</option>
+                                </select>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="field-label" for="m5TargetPerKid">Target Warisan Tunai Bersih per Anak (Rp)</label>
+                                <div class="currency-wrap">
+                                    <span class="currency-prefix">Rp</span>
+                                    <input id="m5TargetPerKid" type="text" inputmode="numeric" class="control-input num" value="1.000.000.000" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                </div>
+                                <div id="m5TargetPerKidReadout" class="terbaca-badge">Terbaca: Rp 1.000.000.000 (1,00 Miliar)</div>
+                            </div>
+
+                            <div class="audit-dashed-box">
+                                <div class="eyebrow" style="color:var(--ink-obsidian);">AUDIT ASET WARISAN YANG SUDAH ADA (OPSIONAL)</div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="m5NonLiquid">Nilai Aset Properti / Usaha Non-Likuid (Rp)</label>
+                                    <div class="currency-wrap">
+                                        <span class="currency-prefix">Rp</span>
+                                        <input id="m5NonLiquid" type="text" inputmode="numeric" class="control-input num" value="0" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                    </div>
+                                    <div id="m5NonLiquidReadout" class="terbaca-badge">Terbaca: Rp 0</div>
+                                    <p class="field-helper">
+                                        Buffer friksi likuidasi &amp; pajak balik nama 15% &rarr; Nilai Bersih (85%): <strong id="m5NetPropDisp" class="num">Rp 0</strong>
+                                    </p>
+                                </div>
+
+                                <div class="field-group">
+                                    <label class="field-label" for="m5Liquid">Tabungan / Deposito Likuid Khusus Warisan (Rp)</label>
+                                    <div class="currency-wrap">
+                                        <span class="currency-prefix">Rp</span>
+                                        <input id="m5Liquid" type="text" inputmode="numeric" class="control-input num" value="0" oninput="onCurrencyInput(this)" onblur="onCurrencyBlur(this)">
+                                    </div>
+                                    <div id="m5LiquidReadout" class="terbaca-badge">Terbaca: Rp 0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="card-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Efisiensi Alokasi Modal &amp; Kepastian Warisan</h2>
+                            <span id="m5AgePill" class="pill-badge">Usia Pewaris 35 Tahun</span>
+                        </div>
+
+                        <div class="kpi-grid-2">
+                            <div class="kpi-card">
+                                <div id="m5TotalTargetLabel" class="eyebrow">TOTAL TARGET WARISAN KELUARGA (2 ANAK)</div>
+                                <div id="m5TotalTargetVal" class="kpi-val num">Rp 2.000.000.000</div>
+                                <div id="m5TotalTargetSub" class="kpi-note">2 Anak &times; Rp 1,00 M bersih per anak</div>
+                            </div>
+
+                            <div class="kpi-card is-gold">
+                                <div class="eyebrow" style="color:var(--gold-deep);">KEBUTUHAN WARISAN TUNAI BERSIH</div>
+                                <div id="m5NetNeedVal" class="kpi-val num">Rp 2.000.000.000</div>
+                                <div id="m5NetNeedSub" class="kpi-note">Kebutuhan warisan tunai baru setelah audit aset</div>
+                            </div>
+                        </div>
+
+                        <div class="compare-stack">
+                            <div class="compare-box">
+                                <div>
+                                    <div class="eyebrow">CARA TRADISIONAL (100% MODAL SENDIRI)</div>
+                                    <div id="m5TradVal" class="compare-val num">Rp 2.000.000.000</div>
+                                    <div id="m5TradPct" style="font-size:14px; font-weight:700; color:var(--ink-obsidian); margin-bottom:6px;" class="num">
+                                        100,0% dari kebutuhan warisan tunai
+                                    </div>
+                                    <p class="kpi-note">
+                                        Harus mengunci seluruh modal tunai secara bertahap dari tabungan pribadi sehingga modal usaha berkurang.
+                                    </p>
+                                </div>
+                                <div class="risk-banner">
+                                    Risiko: Jika risiko hidup terjadi di awal tahun, warisan tunai baru terkumpul sebagian kecil.
+                                </div>
+                            </div>
+
+                            <div id="m5MultiplierPill" class="multiplier-center-pill pill-badge">8,3x Lipat</div>
+
+                            <div class="compare-box is-featured">
+                                <div>
+                                    <div class="eyebrow" style="color:var(--emerald-primary);">STRATEGI ALOKASI TERSTRUKTUR AXION (10 TAHAP)</div>
+                                    <div id="m5AxionTotalVal" class="compare-val num">Rp 241.333.333</div>
+                                    <div id="m5AxionEffLine" style="font-size:14px; font-weight:700; color:var(--gold-deep); margin-bottom:6px;" class="num">
+                                        Cukup 12,1% dari target warisan (efisiensi modal 87,9%)
+                                    </div>
+                                    <p id="m5AxionBreakdown" class="kpi-note">
+                                        Alokasi terencana <strong class="num" style="color:var(--ink-obsidian);">Rp 24.133.333 / tahun</strong> (setara <strong class="num" style="color:var(--ink-obsidian);">Rp 2.011.111 / bulan</strong>) selama 10 tahap tahunan.
+                                    </p>
+                                </div>
+                                <div id="m5GuaranteeBanner" class="guarantee-banner">
+                                    Warisan Rp 2.000.000.000 langsung terjamin 100% utuh sejak hari pertama.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chart-box">
+                            <div class="chart-top-bar">
+                                <span class="chart-heading">Perbandingan Modal vs Kepastian Warisan &amp; Biaya Menunda 5 Tahun</span>
+                                <span id="m5CowBadge" class="chart-subhint num">Tunda 5 Thn: +27,1% lebih tinggi</span>
+                            </div>
+                            <div class="canvas-container">
+                                <canvas id="legacyChartCanvas"></canvas>
+                            </div>
+                            <div class="chart-readout-strip" role="status" aria-live="polite">
+                                <span id="legacyReadoutTitle" class="readout-label">Alokasi AXION (10 Tahap)</span>
+                                <span id="legacyReadoutDetail" class="readout-detail num">Rp 241.333.333 (Rp 24,1 Jt/thn &bull; Efisiensi 87,9%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dedicated Single-Module Export Bar -->
+                <div class="module-export-bar">
+                    <div class="export-bar-meta">
+                        <div class="eyebrow" style="color:var(--emerald-primary);">LAPORAN KHUSUS MODUL 05</div>
+                        <div style="font-size:13.5px; color:var(--ink-secondary); margin-top:2px;">Cetak atau kirim ringkasan <strong>Suksesi &amp; Warisan Anak</strong> saja (1 halaman A4).</div>
+                    </div>
+                    <div class="export-bar-actions">
+                        <button type="button" class="btn-pdf-direct" onclick="printSingleModule(5)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                            <span>Cetak / Simpan PDF Modul Ini</span>
+                        </button>
+                        <button type="button" class="btn-pdf-preview" onclick="openSingleModuleModal(5)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Pratinjau Memo PDF</span>
+                        </button>
+                        <button type="button" class="btn-wa-copy" onclick="copySingleModuleWhatsApp(5)">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Salin Ringkasan WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="thumb-nav-row">
+                    <button type="button" class="btn-thumb-nav btn-thumb-prev" onclick="switchTab(4)">
+                        <span>&larr; Modul Sebelumnya</span>
+                    </button>
+                    <button type="button" class="btn-thumb-nav btn-thumb-next" onclick="switchTab(1)">
+                        <span>Kembali ke Modul 01 &rarr;</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ======================================================================
+         SINGLE-MODULE A4 PDF MEMORANDUM PREVIEW MODAL (#memoModalBackdrop)
+         ====================================================================== -->
+    <div id="memoModalBackdrop" class="memo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memoModalHeading" onclick="if(event.target===this) closeSingleModuleModal()">
+        <div class="memo-modal-dialog">
+            <div class="memo-modal-toolbar">
+                <div>
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#DFCFA8;">PRATINJAU DOKUMEN A4 MANDIRI</div>
+                    <div id="memoModalHeading" style="font-family:var(--font-display); font-size:15.5px; font-weight:800;">Memorandum Eksekutif Modul 01</div>
+                </div>
+                <div class="memo-modal-actions">
+                    <button type="button" class="btn-modal-print" onclick="window.print()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        <span>Cetak / Simpan PDF</span>
+                    </button>
+                    <button type="button" class="btn-modal-close" onclick="closeSingleModuleModal()">Tutup</button>
+                </div>
+            </div>
+            <div id="memoModalBody" class="memo-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         DEDICATED SINGLE-PAGE A4 PRINT MOUNT (#printMemoMount)
+         ====================================================================== -->
+    <div id="printMemoMount" aria-hidden="true"></div>
+
+    <!-- Toast Confirmation Banner -->
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite">Ringkasan berhasil disalin</div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* ==========================================================================
+               STATE & ACTUARIAL BENCHMARKS
+               ========================================================================== */
+            var activeTab = 1;
+            var ciBars = [];
+            var activeCIBarIdx = 2; // Year +15 default highlight
+            var legacyBars = [];
+            var activeLegacyBarIdx = 0; // AXION 10-Stage default highlight
+            var latestState = {};
+
+            var AGE_ANCHORS = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70];
+            var BASE_10YR_RATES = [
+                0.0800,       // Age 20 (~8.0%)
+                0.0920,       // Age 25 (~9.2%)
+                0.1060,       // Age 30 (~10.6%)
+                0.1206666667, // Age 35 (~12.1% -> exact Rp 241.333.333 at 2B, 8.3x)
+                0.15335,      // Age 40 (~15.3% -> exact Rp 306.700.000 at 2B, +27.1%)
+                0.1980,       // Age 45 (~19.8%)
+                0.2550,       // Age 50 (~25.5%)
+                0.3310,       // Age 55 (~33.1%)
+                0.4320,       // Age 60 (~43.2%)
+                0.5580,       // Age 65 (~55.8%)
+                0.7120        // Age 70 (extrapolation for 65 + 5 yrs)
+            ];
+
+            /* ==========================================================================
+               FORMATTING & LIVE "TERBACA" RUPIAH READOUT HELPERS
+               ========================================================================== */
+            function formatRp(amount) {
+                var val = Math.round(Number(amount) || 0);
+                return "Rp " + val.toLocaleString("id-ID");
+            }
+
+            function formatShortRp(amount) {
+                var val = Number(amount) || 0;
+                if (val === 0) return "Rp 0";
+                if (val >= 1e12) return "Rp " + (val / 1e12).toFixed(2).replace(".", ",") + " T";
+                if (val >= 1e9) return "Rp " + (val / 1e9).toFixed(2).replace(".", ",") + " M";
+                if (val >= 1e6) return "Rp " + (val / 1e6).toFixed(1).replace(".", ",") + " Jt";
+                return formatRp(val);
+            }
+
+            function formatTerbacaRp(amount) {
+                var val = Math.max(0, Math.round(Number(amount) || 0));
+                if (val === 0) return "Terbaca: Rp 0";
+                var exactStr = "Rp " + val.toLocaleString("id-ID");
+                if (val >= 1e12) {
+                    return "Terbaca: " + exactStr + " (" + (val / 1e12).toFixed(2).replace(".", ",") + " Triliun)";
+                }
+                if (val >= 1e9) {
+                    return "Terbaca: " + exactStr + " (" + (val / 1e9).toFixed(2).replace(".", ",") + " Miliar)";
+                }
+                if (val >= 1e6) {
+                    return "Terbaca: " + exactStr + " (" + (val / 1e6).toFixed(2).replace(".", ",") + " Juta)";
+                }
+                return "Terbaca: " + exactStr;
+            }
+
+            function formatDecId(num, decimals) {
+                return Number(num || 0).toFixed(decimals).replace(".", ",");
+            }
+
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            /* ==========================================================================
+               CURRENCY INPUT FORMATTING WITH CURSOR POSITION PRESERVATION
+               ========================================================================== */
+            function numericFormat(n) {
+                return Math.max(0, Math.round(Number(n) || 0)).toLocaleString("id-ID");
+            }
+
+            window.onCurrencyInput = function (el) {
+                var rawStr = String(el.value || "");
+                var cursorPos = el.selectionStart || rawStr.length;
+                var digitsBefore = rawStr.slice(0, cursorPos).replace(/\D/g, "").length;
+                var digitsOnly = rawStr.replace(/\D/g, "");
+                var numVal = digitsOnly.length > 0 ? parseInt(digitsOnly, 10) : 0;
+
+                var formatted = digitsOnly.length > 0 ? numericFormat(numVal) : "";
+                el.value = formatted;
+
+                if (document.activeElement === el) {
+                    var newPos = 0;
+                    var seen = 0;
+                    while (newPos < formatted.length && seen < digitsBefore) {
+                        if (/\d/.test(formatted.charAt(newPos))) seen++;
+                        newPos++;
+                    }
+                    el.setSelectionRange(newPos, newPos);
+                }
+
+                window.recalculateAll();
+            };
+
+            window.onCurrencyBlur = function (el) {
+                var numVal = getCurrencyVal(el.id);
+                el.value = numericFormat(numVal);
+                window.recalculateAll();
+            };
+
+            function getCurrencyVal(id) {
+                var el = document.getElementById(id);
+                if (!el) return 0;
+                var digits = String(el.value || "").replace(/\D/g, "");
+                return digits.length > 0 ? parseInt(digits, 10) : 0;
+            }
+
+            function setCurrencyVal(id, numVal) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.value = numericFormat(numVal);
+            }
+
+            function getNumVal(id, fallback) {
+                var el = document.getElementById(id);
+                if (!el) return fallback;
+                var parsed = parseFloat(el.value);
+                return isNaN(parsed) ? fallback : parsed;
+            }
+
+            function updateReadout(readoutId, val) {
+                var el = document.getElementById(readoutId);
+                if (el) el.textContent = formatTerbacaRp(val);
+            }
+
+            /* ==========================================================================
+               ACTUARIAL 10-STAGE LEGACY INTERPOLATOR
+               ========================================================================== */
+            function getInterpolatedBaseRate(age) {
+                var clamped = Math.max(20, Math.min(70, age));
+                for (var i = 0; i < AGE_ANCHORS.length - 1; i++) {
+                    var a0 = AGE_ANCHORS[i];
+                    var a1 = AGE_ANCHORS[i + 1];
+                    if (clamped >= a0 && clamped <= a1) {
+                        var t = (clamped - a0) / (a1 - a0);
+                        return BASE_10YR_RATES[i] * Math.pow(BASE_10YR_RATES[i + 1] / BASE_10YR_RATES[i], t);
+                    }
+                }
+                return BASE_10YR_RATES[BASE_10YR_RATES.length - 1];
+            }
+
+            function getVolumeFactor(targetAmount) {
+                if (targetAmount <= 1000000000) return 1.05;
+                if (targetAmount < 2000000000) {
+                    var w1 = (targetAmount - 1000000000) / 1000000000;
+                    return 1.05 - (0.05 * w1);
+                }
+                if (targetAmount === 2000000000) return 1.00;
+                if (targetAmount < 5000000000) {
+                    var w2 = (targetAmount - 2000000000) / 3000000000;
+                    return 1.00 - (0.05 * w2);
+                }
+                return 0.95;
+            }
+
+            function calcAxionLegacy(age, netNeed) {
+                if (netNeed <= 0) {
+                    return { total10Yr: 0, annual: 0, monthly: 0, pct: 0, effPct: 100, multiplier: 0 };
+                }
+                var rate = getInterpolatedBaseRate(age) * getVolumeFactor(netNeed);
+                var total10Yr = Math.round(netNeed * rate);
+                var annual = total10Yr / 10;
+                var monthly = annual / 12;
+                var pct = (total10Yr / netNeed) * 100;
+                var effPct = Math.max(0, 100 - pct);
+                var multiplier = total10Yr > 0 ? (netNeed / total10Yr) : 0;
+                return {
+                    total10Yr: total10Yr,
+                    annual: annual,
+                    monthly: monthly,
+                    pct: pct,
+                    effPct: effPct,
+                    multiplier: multiplier
+                };
+            }
+
+            /* ==========================================================================
+               TAB NAVIGATION
+               ========================================================================== */
+            window.switchTab = function (tabNum) {
+                activeTab = tabNum;
+                for (var i = 1; i <= 5; i++) {
+                    var sec = document.getElementById("mod-" + i);
+                    var btn = document.getElementById("tabBtn" + i);
+                    if (sec) sec.classList.toggle("is-active", i === tabNum);
+                    if (btn) {
+                        btn.classList.toggle("is-active", i === tabNum);
+                        btn.setAttribute("aria-selected", i === tabNum ? "true" : "false");
+                        if (i === tabNum && btn.scrollIntoView) {
+                            btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                        }
+                    }
+                }
+
+                syncPrintMount(tabNum);
+
+                requestAnimationFrame(function () {
+                    drawCIChart();
+                    drawLegacyChart();
+                });
+            };
+
+            /* ==========================================================================
+               MASTER RECALCULATION ENGINE ACROSS ALL 5 MODULES
+               ========================================================================== */
+            window.recalculateAll = function () {
+                var clientName = (document.getElementById("clientName").value || "Calon Nasabah").trim() || "Calon Nasabah";
+                var clientAge = Math.max(20, Math.min(65, Math.round(getNumVal("clientAge", 35))));
+                var advisorName = (document.getElementById("advisorName").value || "Konsultan AXION").trim() || "Konsultan AXION";
+                var sessionDate = getTodayIndonesian();
+
+                /* ----------------------------------------------------------------------
+                   MODULE 01: KEBERLANJUTAN KELUARGA
+                   ---------------------------------------------------------------------- */
+                var m1Living = getCurrencyVal("m1Living");
+                var m1Years = Math.max(1, Math.min(25, Math.round(getNumVal("m1Years", 5))));
+                var m1Inf = Math.max(0, Math.min(20, getNumVal("m1Inf", 5.5))) / 100;
+                var m1Debt = getCurrencyVal("m1Debt");
+                var m1ExistingLife = getCurrencyVal("m1ExistingLife");
+                var m1Liquid = getCurrencyVal("m1Liquid");
+
+                updateReadout("m1LivingReadout", m1Living);
+                updateReadout("m1DebtReadout", m1Debt);
+                updateReadout("m1ExistingLifeReadout", m1ExistingLife);
+                updateReadout("m1LiquidReadout", m1Liquid);
+
+                var m1CompoundedLiving = 0;
+                for (var t = 0; t < m1Years; t++) {
+                    m1CompoundedLiving += (m1Living * 12) * Math.pow(1 + m1Inf, t);
+                }
+                m1CompoundedLiving = Math.round(m1CompoundedLiving);
+
+                var m1TotalNeed = m1CompoundedLiving + m1Debt;
+                var m1TotalAvail = m1ExistingLife + m1Liquid;
+                var m1Gap = Math.max(0, m1TotalNeed - m1TotalAvail);
+
+                var targetRunwayMonths = m1Years * 12;
+                var m1RunwayMonths = m1Living > 0 ? Math.max(0, (m1TotalAvail - m1Debt) / m1Living) : 0;
+                var m1RunwayPct = targetRunwayMonths > 0 ? Math.min(100, (m1RunwayMonths / targetRunwayMonths) * 100) : 0;
+
+                document.getElementById("m1HorizonPill").textContent = "Masa Transisi " + m1Years + " Tahun";
+                document.getElementById("m1TotalNeed").textContent = formatRp(m1TotalNeed);
+                document.getElementById("m1TotalAvail").textContent = formatRp(m1TotalAvail);
+                document.getElementById("m1Gap").textContent = formatRp(m1Gap);
+                document.getElementById("m1RunwayText").textContent = formatDecId(m1RunwayMonths, 1) + " Bulan";
+
+                var runwayFill = document.getElementById("m1RunwayFill");
+                runwayFill.style.width = m1RunwayPct.toFixed(1) + "%";
+                runwayFill.style.backgroundColor = m1RunwayMonths >= targetRunwayMonths
+                    ? "#0E3B2E"
+                    : (m1RunwayMonths >= 12 ? "#9A7B3E" : "#881337");
+
+                document.getElementById("m1RunwayNote").innerHTML =
+                    "Setelah pelunasan sisa utang, dana tersedia saat ini mampu membiayai kebutuhan rutin keluarga selama <strong>" +
+                    formatDecId(m1RunwayMonths, 1) + " bulan</strong> dari target <strong>" + targetRunwayMonths + " bulan</strong>.";
+
+                /* ----------------------------------------------------------------------
+                   MODULE 02: KETAHANAN PENGHASILAN SAAT SAKIT KRITIS (INCOME RUNWAY)
+                   - Hospital bills assumed covered by Health Insurance
+                   - Calculates how many months existing CI payout sustains family living expenses
+                   ---------------------------------------------------------------------- */
+                var m2ProjAge = Math.max(clientAge, Math.min(85, Math.round(getNumVal("m2ProjAge", 50))));
+                var m2RecoveryMonths = Math.max(1, Math.min(60, Math.round(getNumVal("m2RecoveryMonths", 24))));
+                var m2LivingToday = getCurrencyVal("m2LivingToday");
+                var m2LivingInf = Math.max(0, Math.min(20, getNumVal("m2LivingInf", 5.5))) / 100;
+                var m2ExistingCI = getCurrencyVal("m2ExistingCI");
+
+                updateReadout("m2LivingTodayReadout", m2LivingToday);
+                updateReadout("m2ExistingCIReadout", m2ExistingCI);
+
+                var m2YearsToRisk = Math.max(0, m2ProjAge - clientAge);
+                var m2MonthlyAtRisk = m2LivingToday * Math.pow(1 + m2LivingInf, m2YearsToRisk);
+                var m2MonthlyAtRiskRounded = Math.round(m2MonthlyAtRisk);
+                var m2TotalRecoveryNeed = Math.round(m2MonthlyAtRisk * m2RecoveryMonths);
+                var m2IncomeGap = Math.max(0, m2TotalRecoveryNeed - m2ExistingCI);
+
+                var m2RunwayMonths = m2MonthlyAtRisk > 0 ? (m2ExistingCI / m2MonthlyAtRisk) : 0;
+                var m2UncoveredMonths = Math.max(0, m2RecoveryMonths - m2RunwayMonths);
+                var m2RunwayPct = m2RecoveryMonths > 0 ? Math.min(100, (m2RunwayMonths / m2RecoveryMonths) * 100) : 0;
+
+                document.getElementById("m2YearsBadge").textContent = m2YearsToRisk + " Tahun Lagi";
+                document.getElementById("m2HorizonPill").textContent =
+                    m2YearsToRisk + " Tahun Lagi • Usia " + m2ProjAge + " Thn";
+                document.getElementById("m2TodayMonthlyDisp").textContent = formatRp(m2LivingToday) + " / bln";
+                document.getElementById("m2RiskMonthlyLabel").textContent =
+                    "DAYA BELI BIAYA HIDUP USIA " + m2ProjAge + " THN";
+                document.getElementById("m2RiskMonthlyDisp").textContent = formatRp(m2MonthlyAtRiskRounded) + " / bln";
+                document.getElementById("m2RiskMonthlyNote").textContent =
+                    "Setara biaya hidup setelah inflasi " + formatDecId(m2LivingInf * 100, 1) + "%/thn selama " + m2YearsToRisk + " thn";
+
+                document.getElementById("m2TotalNeedLabel").textContent =
+                    "TOTAL KEBUTUHAN DANA HIDUP (" + m2RecoveryMonths + " BLN)";
+                document.getElementById("m2TotalRecoveryNeed").textContent = formatRp(m2TotalRecoveryNeed);
+                document.getElementById("m2TotalNeedNote").textContent =
+                    m2RecoveryMonths + " bulan biaya hidup terinflasi selama pemulihan";
+                document.getElementById("m2IncomeGap").textContent = formatRp(m2IncomeGap);
+
+                var m2RunwayStr = formatDecId(m2RunwayMonths, 1);
+                var m2UncoveredStr = formatDecId(m2UncoveredMonths, 1);
+
+                document.getElementById("m2RunwayBig").textContent = m2RunwayStr + " Bulan";
+                document.getElementById("m2RunwayCompareLabel").textContent =
+                    "Daya Tahan Santunan Saat Ini (" + m2RunwayStr + " Bln) vs Target Masa Pemulihan (" + m2RecoveryMonths + " Bln)";
+
+                var uncoveredBadge = document.getElementById("m2UncoveredBadge");
+                if (m2UncoveredMonths > 0.05) {
+                    uncoveredBadge.className = "gap-pill-crimson num";
+                    uncoveredBadge.textContent = m2UncoveredStr + " Bulan Tanpa Penghasilan";
+                } else {
+                    uncoveredBadge.className = "gap-pill-emerald num";
+                    uncoveredBadge.textContent = "100% Masa Pemulihan Terlindungi";
+                }
+
+                var m2Fill = document.getElementById("m2RunwayFill");
+                m2Fill.style.width = m2RunwayPct.toFixed(1) + "%";
+                m2Fill.style.backgroundColor = m2RunwayMonths >= m2RecoveryMonths
+                    ? "#0E3B2E"
+                    : (m2RunwayMonths >= m2RecoveryMonths * 0.5 ? "#9A7B3E" : "#881337");
+
+                if (m2UncoveredMonths > 0.05) {
+                    document.getElementById("m2RunwaySummaryNote").innerHTML =
+                        "Dengan santunan tunai sakit kritis saat ini sebesar <strong>" + formatRp(m2ExistingCI) +
+                        "</strong> dan biaya hidup <strong>" + formatRp(m2MonthlyAtRiskRounded) + "/bln</strong> di usia " + m2ProjAge +
+                        " tahun, dana tersebut hanya mencukupi kebutuhan keluarga selama <strong>" + m2RunwayStr +
+                        " bulan</strong>—menyisakan <strong>" + m2UncoveredStr + " bulan tanpa penghasilan</strong>.";
+                } else {
+                    document.getElementById("m2RunwaySummaryNote").innerHTML =
+                        "Santunan tunai sakit kritis sebesar <strong>" + formatRp(m2ExistingCI) +
+                        "</strong> mampu menopang seluruh kebutuhan hidup keluarga (<strong>" + formatRp(m2MonthlyAtRiskRounded) +
+                        "/bln</strong>) selama <strong>" + m2RecoveryMonths + " bulan</strong> masa pemulihan di usia " + m2ProjAge + " tahun.";
+                }
+
+                // Build 4 horizon bars (+5, +10, +15, +20 yrs) vs flat Existing CI Lump-Sum line
+                var ciHorizons = [5, 10, 15, 20];
+                ciBars = ciHorizons.map(function (yr) {
+                    var monthlyAtYr = m2LivingToday * Math.pow(1 + m2LivingInf, yr);
+                    var needAtYr = Math.round(monthlyAtYr * m2RecoveryMonths);
+                    var runwayAtYr = monthlyAtYr > 0 ? (m2ExistingCI / monthlyAtYr) : 0;
+                    var gapMonthsAtYr = Math.max(0, m2RecoveryMonths - runwayAtYr);
+                    return {
+                        yr: yr,
+                        ageAtYr: clientAge + yr,
+                        label: "+" + yr + " Thn",
+                        need: needAtYr,
+                        monthlyAtYr: Math.round(monthlyAtYr),
+                        runwayMonths: runwayAtYr,
+                        gapMonths: gapMonthsAtYr,
+                        existingCI: m2ExistingCI
+                    };
+                });
+                updateCIReadout(activeCIBarIdx);
+                drawCIChart();
+
+                /* ----------------------------------------------------------------------
+                   MODULE 03: KEMANDIRIAN PENSIUN
+                   ---------------------------------------------------------------------- */
+                var m3RetireAge = Math.max(clientAge + 1, Math.min(80, Math.round(getNumVal("m3RetireAge", 60))));
+                var m3LifeExp = Math.max(m3RetireAge + 1, Math.min(105, Math.round(getNumVal("m3LifeExp", 80))));
+                var m3MonthlyDesired = getCurrencyVal("m3MonthlyDesired");
+                var m3ExistingRetire = getCurrencyVal("m3ExistingRetire");
+                var m3InvReturn = Math.max(0.5, Math.min(25, getNumVal("m3InvReturn", 7))) / 100;
+                var m3Inf = Math.max(0, Math.min(15, getNumVal("m3Inf", 5.5))) / 100;
+
+                updateReadout("m3MonthlyDesiredReadout", m3MonthlyDesired);
+                updateReadout("m3ExistingRetireReadout", m3ExistingRetire);
+
+                var yearsToRetire = Math.max(1, m3RetireAge - clientAge);
+                var monthsToRetire = yearsToRetire * 12;
+                var yearsInRetire = Math.max(1, m3LifeExp - m3RetireAge);
+                var monthsInRetire = yearsInRetire * 12;
+
+                var m3MonthlyAtRetire = Math.round(m3MonthlyDesired * Math.pow(1 + m3Inf, yearsToRetire));
+                var r_m = Math.pow(1 + m3InvReturn, 1 / 12) - 1;
+                var i_m = Math.pow(1 + m3Inf, 1 / 12) - 1;
+                var rr_m = ((1 + r_m) / (1 + i_m)) - 1;
+
+                var m3TotalCorpus = 0;
+                if (Math.abs(rr_m) < 1e-9) {
+                    m3TotalCorpus = Math.round(m3MonthlyAtRetire * monthsInRetire);
+                } else {
+                    m3TotalCorpus = Math.round(
+                        m3MonthlyAtRetire * ((1 - Math.pow(1 + rr_m, -monthsInRetire)) / rr_m) * (1 + rr_m)
+                    );
+                }
+
+                var m3FvExisting = Math.round(m3ExistingRetire * Math.pow(1 + m3InvReturn, yearsToRetire));
+                var m3Gap = Math.max(0, m3TotalCorpus - m3FvExisting);
+                var m3MonthlySinking = 0;
+                if (m3Gap > 0) {
+                    m3MonthlySinking = r_m <= 0
+                        ? Math.round(m3Gap / monthsToRetire)
+                        : Math.round((m3Gap * r_m) / (Math.pow(1 + r_m, monthsToRetire) - 1));
+                }
+
+                var m3TotalPrincipal = m3MonthlySinking * monthsToRetire;
+                var m3TotalCompoundingGain = Math.max(0, m3Gap - m3TotalPrincipal);
+
+                document.getElementById("m3HorizonPill").textContent =
+                    "Durasi Pensiun " + yearsInRetire + " Tahun (Usia " + m3RetireAge + "–" + m3LifeExp + ")";
+                document.getElementById("m3TodayMonthlyDisp").textContent = formatRp(m3MonthlyDesired) + " / bln";
+                document.getElementById("m3FutureMonthlyLabel").textContent = "DAYA BELI SETARA USIA " + m3RetireAge + " THN";
+                document.getElementById("m3FutureMonthlyDisp").textContent = formatRp(m3MonthlyAtRetire) + " / bln";
+                document.getElementById("m3FutureMonthlyNote").textContent =
+                    "Kebutuhan bulanan setelah inflasi " + yearsToRetire + " thn lagi";
+                document.getElementById("m3TotalCorpus").textContent = formatRp(m3TotalCorpus);
+                document.getElementById("m3CorpusNote").textContent = "Growing Annuity hingga usia " + m3LifeExp + " thn";
+                document.getElementById("m3FvExisting").textContent = formatRp(m3FvExisting);
+                document.getElementById("m3Gap").textContent = formatRp(m3Gap);
+                document.getElementById("m3MonthlySinking").textContent = formatRp(m3MonthlySinking) + " / bln";
+                document.getElementById("m3SinkingSub").textContent =
+                    "Penyisihan rutin selama " + yearsToRetire + " tahun (" + monthsToRetire + " bulan) masa produktif";
+                document.getElementById("m3TotalPrincipalDisp").textContent = formatRp(m3TotalPrincipal);
+                document.getElementById("m3TotalGrowthDisp").textContent = "+ " + formatRp(m3TotalCompoundingGain);
+
+                /* ----------------------------------------------------------------------
+                   MODULE 04: PETA TUJUAN KEKAYAAN KELUARGA (3 GOALS)
+                   ---------------------------------------------------------------------- */
+                var goalsMeta = [
+                    { prefix: "g1", cardId: "goalCard1", name: "Pendidikan Kuliah Anak", defYrs: 12, defInf: 8.5 },
+                    { prefix: "g2", cardId: "goalCard2", name: "Hunian / Pelunasan Properti", defYrs: 8, defInf: 5.5 },
+                    { prefix: "g3", cardId: "goalCard3", name: "Cadangan Usaha / Impian Keluarga", defYrs: 10, defInf: 5.5 }
+                ];
+
+                var goalsSnapshot = [];
+                var m4ActiveCount = 0;
+                var m4TotalFv = 0;
+                var m4TotalSinking = 0;
+                var m4TotalShield = 0;
+
+                goalsMeta.forEach(function (cfg) {
+                    var activeChk = document.getElementById(cfg.prefix + "Active");
+                    var isActive = activeChk ? activeChk.checked : true;
+                    var cardEl = document.getElementById(cfg.cardId);
+                    var stateTextEl = document.getElementById(cfg.prefix + "StateText");
+
+                    if (cardEl) cardEl.classList.toggle("is-inactive", !isActive);
+                    if (stateTextEl) stateTextEl.textContent = isActive ? "Aktif" : "Nonaktif";
+
+                    var yrs = Math.max(1, Math.min(35, Math.round(getNumVal(cfg.prefix + "Years", cfg.defYrs))));
+                    var inf = Math.max(0, Math.min(25, getNumVal(cfg.prefix + "Inf", cfg.defInf))) / 100;
+                    var amt = getCurrencyVal(cfg.prefix + "Amount");
+                    var ext = getCurrencyVal(cfg.prefix + "Existing");
+
+                    updateReadout(cfg.prefix + "AmountReadout", amt);
+                    updateReadout(cfg.prefix + "ExistingReadout", ext);
+
+                    var fv = Math.round(amt * Math.pow(1 + inf, yrs));
+                    var gap = Math.max(0, fv - ext);
+                    var months = yrs * 12;
+                    var sinking = 0;
+                    if (gap > 0) {
+                        sinking = r_m <= 0
+                            ? Math.round(gap / months)
+                            : Math.round((gap * r_m) / (Math.pow(1 + r_m, months) - 1));
+                    }
+
+                    document.getElementById(cfg.prefix + "Fv").textContent = formatRp(fv);
+                    document.getElementById(cfg.prefix + "Sinking").textContent = formatRp(sinking) + " / bln";
+                    document.getElementById(cfg.prefix + "Shield").textContent = formatRp(gap);
+
+                    goalsSnapshot.push({
+                        name: cfg.name,
+                        isActive: isActive,
+                        yrs: yrs,
+                        infPct: inf * 100,
+                        amt: amt,
+                        ext: ext,
+                        fv: fv,
+                        sinking: sinking,
+                        shield: gap
+                    });
+
+                    if (isActive) {
+                        m4ActiveCount++;
+                        m4TotalFv += fv;
+                        m4TotalSinking += sinking;
+                        m4TotalShield += gap;
+                    }
+                });
+
+                document.getElementById("m4ActiveGoalsPill").textContent = m4ActiveCount + " Tujuan Aktif";
+                document.getElementById("m4TotalFv").textContent = formatRp(m4TotalFv);
+                document.getElementById("m4TotalSinking").textContent = formatRp(m4TotalSinking) + " / bln";
+                document.getElementById("m4TotalShield").textContent = formatRp(m4TotalShield);
+
+                /* ----------------------------------------------------------------------
+                   MODULE 05: SUKSESI & WARISAN ANAK (4 STREAMLINED INPUTS)
+                   ---------------------------------------------------------------------- */
+                var m5Kids = Math.max(1, Math.min(6, parseInt(document.getElementById("m5Kids").value, 10) || 2));
+                var m5TargetPerKid = getCurrencyVal("m5TargetPerKid");
+                var m5NonLiquid = getCurrencyVal("m5NonLiquid");
+                var m5NetProp = Math.round(m5NonLiquid * 0.85);
+                var m5Liquid = getCurrencyVal("m5Liquid");
+
+                updateReadout("m5TargetPerKidReadout", m5TargetPerKid);
+                updateReadout("m5NonLiquidReadout", m5NonLiquid);
+                updateReadout("m5LiquidReadout", m5Liquid);
+                document.getElementById("m5NetPropDisp").textContent = formatRp(m5NetProp);
+
+                var m5TotalTarget = m5Kids * m5TargetPerKid;
+                var m5ExistingNetAssets = m5NetProp + m5Liquid;
+                var m5NetNeed = Math.max(0, m5TotalTarget - m5ExistingNetAssets);
+
+                document.getElementById("m5AgePill").textContent = "Usia Pewaris " + clientAge + " Tahun";
+                document.getElementById("m5TotalTargetLabel").textContent =
+                    "TOTAL TARGET WARISAN KELUARGA (" + m5Kids + " ANAK)";
+                document.getElementById("m5TotalTargetVal").textContent = formatRp(m5TotalTarget);
+                document.getElementById("m5TotalTargetSub").textContent =
+                    m5Kids + " Anak × " + formatShortRp(m5TargetPerKid) + " bersih per anak";
+
+                document.getElementById("m5NetNeedVal").textContent = formatRp(m5NetNeed);
+                document.getElementById("m5NetNeedSub").textContent = m5ExistingNetAssets > 0
+                    ? ("Setelah dikurangi aset bersih " + formatShortRp(m5ExistingNetAssets))
+                    : "Kebutuhan warisan tunai baru setelah audit aset";
+
+                var axionNow = calcAxionLegacy(clientAge, m5NetNeed);
+                var axionPlus5 = calcAxionLegacy(clientAge + 5, m5NetNeed);
+                var cowDiff = Math.max(0, axionPlus5.total10Yr - axionNow.total10Yr);
+                var cowPct = axionNow.total10Yr > 0 ? ((cowDiff / axionNow.total10Yr) * 100) : 0;
+
+                document.getElementById("m5TradVal").textContent = formatRp(m5NetNeed);
+                document.getElementById("m5TradPct").textContent = m5NetNeed > 0
+                    ? "100,0% dari kebutuhan warisan tunai"
+                    : "Target warisan sudah terpenuhi oleh aset saat ini";
+
+                document.getElementById("m5MultiplierPill").textContent = m5NetNeed > 0
+                    ? (formatDecId(axionNow.multiplier, 1) + "x Lipat")
+                    : "Terpenuhi";
+
+                document.getElementById("m5AxionTotalVal").textContent = formatRp(axionNow.total10Yr);
+                document.getElementById("m5CowBadge").textContent = m5NetNeed > 0
+                    ? ("Tunda 5 Thn: +" + formatDecId(cowPct, 1) + "% lebih tinggi")
+                    : "Ketuk batang grafik";
+
+                if (m5NetNeed > 0) {
+                    document.getElementById("m5AxionEffLine").textContent =
+                        "Cukup " + formatDecId(axionNow.pct, 1) + "% dari target warisan (efisiensi modal " + formatDecId(axionNow.effPct, 1) + "%)";
+                    document.getElementById("m5AxionBreakdown").innerHTML =
+                        "Alokasi terencana <strong class='num' style='color:var(--ink-obsidian);'>" + formatRp(axionNow.annual) +
+                        " / tahun</strong> (setara <strong class='num' style='color:var(--ink-obsidian);'>" + formatRp(axionNow.monthly) +
+                        " / bulan</strong>) selama 10 tahap tahunan.";
+                    document.getElementById("m5GuaranteeBanner").textContent =
+                        "Warisan " + formatRp(m5NetNeed) + " langsung terjamin 100% utuh sejak hari pertama.";
+                } else {
+                    document.getElementById("m5AxionEffLine").textContent = "Kebutuhan warisan tunai baru: Rp 0";
+                    document.getElementById("m5AxionBreakdown").textContent =
+                        "Aset bersih yang sudah dimiliki telah mencukupi target warisan keluarga saat ini.";
+                    document.getElementById("m5GuaranteeBanner").textContent =
+                        "Seluruh target warisan keluarga " + formatRp(m5TotalTarget) + " telah terlindungi.";
+                }
+
+                legacyBars = [
+                    {
+                        title: "Alokasi AXION (10 Tahap)",
+                        sub: m5NetNeed > 0 ? (formatDecId(axionNow.pct, 1) + "% modal") : "0%",
+                        val: axionNow.total10Yr,
+                        color: "#9A7B3E",
+                        detail: formatRp(axionNow.total10Yr) + " (" + formatShortRp(axionNow.annual) + "/thn • Efisiensi " + formatDecId(axionNow.effPct, 1) + "%)"
+                    },
+                    {
+                        title: "Warisan Tunai Diterima",
+                        sub: m5NetNeed > 0 ? (formatDecId(axionNow.multiplier, 1) + "x lipat") : "Terpenuhi",
+                        val: m5NetNeed,
+                        color: "#0E3B2E",
+                        detail: formatRp(m5NetNeed) + " (Cair 100% utuh sejak hari pertama untuk " + m5Kids + " anak)"
+                    },
+                    {
+                        title: "Jika Tunda 5 Tahun",
+                        sub: m5NetNeed > 0 ? ("+" + formatDecId(cowPct, 1) + "% lebih tinggi") : "0%",
+                        val: axionPlus5.total10Yr,
+                        color: "#111827",
+                        detail: formatRp(axionPlus5.total10Yr) + " (Mulai usia " + (clientAge + 5) + " thn: selisih +" + formatShortRp(cowDiff) + ")"
+                    }
+                ];
+                updateLegacyReadout(activeLegacyBarIdx);
+                drawLegacyChart();
+
+                /* ----------------------------------------------------------------------
+                   SAVE SNAPSHOT FOR DEDICATED PER-MODULE PDF & WHATSAPP EXPORT
+                   ---------------------------------------------------------------------- */
+                latestState = {
+                    clientName: clientName,
+                    clientAge: clientAge,
+                    advisorName: advisorName,
+                    sessionDate: sessionDate,
+                    m1: {
+                        living: m1Living,
+                        years: m1Years,
+                        infPct: m1Inf * 100,
+                        compoundedLiving: m1CompoundedLiving,
+                        debt: m1Debt,
+                        existingLife: m1ExistingLife,
+                        liquid: m1Liquid,
+                        totalNeed: m1TotalNeed,
+                        totalAvail: m1TotalAvail,
+                        gap: m1Gap,
+                        runwayMonths: m1RunwayMonths,
+                        targetMonths: targetRunwayMonths
+                    },
+                    m2: {
+                        projAge: m2ProjAge,
+                        yearsToRisk: m2YearsToRisk,
+                        recoveryMonths: m2RecoveryMonths,
+                        livingToday: m2LivingToday,
+                        livingInfPct: m2LivingInf * 100,
+                        monthlyAtRisk: m2MonthlyAtRiskRounded,
+                        totalRecoveryNeed: m2TotalRecoveryNeed,
+                        existingCI: m2ExistingCI,
+                        runwayMonths: m2RunwayMonths,
+                        uncoveredMonths: m2UncoveredMonths,
+                        incomeGap: m2IncomeGap
+                    },
+                    m3: {
+                        retireAge: m3RetireAge,
+                        lifeExp: m3LifeExp,
+                        yearsToRetire: yearsToRetire,
+                        yearsInRetire: yearsInRetire,
+                        monthlyDesired: m3MonthlyDesired,
+                        monthlyAtRetire: m3MonthlyAtRetire,
+                        existingRetire: m3ExistingRetire,
+                        invReturnPct: m3InvReturn * 100,
+                        infPct: m3Inf * 100,
+                        totalCorpus: m3TotalCorpus,
+                        fvExisting: m3FvExisting,
+                        gap: m3Gap,
+                        monthlySinking: m3MonthlySinking,
+                        totalPrincipal: m3TotalPrincipal,
+                        totalGrowth: m3TotalCompoundingGain
+                    },
+                    m4: {
+                        goals: goalsSnapshot,
+                        activeCount: m4ActiveCount,
+                        totalFv: m4TotalFv,
+                        totalSinking: m4TotalSinking,
+                        totalShield: m4TotalShield
+                    },
+                    m5: {
+                        kids: m5Kids,
+                        targetPerKid: m5TargetPerKid,
+                        nonLiquid: m5NonLiquid,
+                        netProp: m5NetProp,
+                        liquid: m5Liquid,
+                        totalTarget: m5TotalTarget,
+                        netNeed: m5NetNeed,
+                        axionNow: axionNow,
+                        axionPlus5: axionPlus5,
+                        cowDiff: cowDiff,
+                        cowPct: cowPct
+                    }
+                };
+
+                syncPrintMount(activeTab);
+            };
+
+            /* ==========================================================================
+               BESPOKE SINGLE-MODULE A4 MEMORANDUM BUILDER (NEVER COMBINED)
+               ========================================================================== */
+            function buildSingleModuleMemoHtml(modNum) {
+                var s = latestState;
+                if (!s || !s.m1) return "";
+
+                var moduleTitles = {
+                    1: "MODUL 01 — AUDIT KEBERLANJUTAN KELUARGA",
+                    2: "MODUL 02 — KETAHANAN PENGHASILAN SAAT SAKIT KRITIS",
+                    3: "MODUL 03 — ARSITEKTUR KEMANDIRIAN PENSIUN",
+                    4: "MODUL 04 — PETA TUJUAN KEKAYAAN KELUARGA",
+                    5: "MODUL 05 — SUKSESI & WARISAN TUNAI ANAK"
+                };
+
+                var bodyRowsHtml = "";
+                var recommendationCopy = "";
+
+                if (modNum === 1) {
+                    var m1 = s.m1;
+                    bodyRowsHtml =
+                        '<div class="memo-section-box">' +
+                            '<div class="eyebrow" style="color:#0E3B2E;">PARAMETER &amp; RINCIAN PERHITUNGAN KEBERLANJUTAN KELUARGA</div>' +
+                            '<table class="memo-table">' +
+                                '<thead><tr><th>Komponen Analisis</th><th style="text-align:right;">Nominal / Keterangan</th></tr></thead>' +
+                                '<tbody>' +
+                                    '<tr><td>Biaya Hidup Bulanan Keluarga Saat Ini</td><td class="val-col">' + formatRp(m1.living) + ' / bln</td></tr>' +
+                                    '<tr><td>Masa Transisi Keluarga &amp; Asumsi Inflasi</td><td class="val-col">' + m1.years + ' Tahun (' + formatDecId(m1.infPct, 1) + '% / thn)</td></tr>' +
+                                    '<tr><td>Akumulasi Biaya Hidup Terinflasi (' + m1.years + ' Tahun)</td><td class="val-col">' + formatRp(m1.compoundedLiving) + '</td></tr>' +
+                                    '<tr><td>Total Sisa Pokok Utang Tanpa Proteksi Jiwa</td><td class="val-col">' + formatRp(m1.debt) + '</td></tr>' +
+                                    '<tr><td><strong>Total Kebutuhan Dana Keluarga</strong></td><td class="val-col"><strong>' + formatRp(m1.totalNeed) + '</strong></td></tr>' +
+                                    '<tr><td>UP Jiwa Dimiliki (' + formatRp(m1.existingLife) + ') + Dana Likuid (' + formatRp(m1.liquid) + ')</td><td class="val-col">' + formatRp(m1.totalAvail) + '</td></tr>' +
+                                    '<tr><td>Daya Tahan Keluarga Saat Ini (Family Runway)</td><td class="val-col">' + formatDecId(m1.runwayMonths, 1) + ' Bulan (Target ' + m1.targetMonths + ' Bln)</td></tr>' +
+                                    '<tr class="is-highlight-row"><td>REKOMENDASI PENAMBAHAN UP JIWA BARU (PROTECTION GAP)</td><td class="val-col">' + formatRp(m1.gap) + '</td></tr>' +
+                                '</tbody>' +
+                            '</table>' +
+                        '</div>';
+
+                    recommendationCopy = m1.gap > 0
+                        ? ("Untuk menjaga standar hidup keluarga selama <strong>" + m1.years + " tahun</strong> masa transisi serta memastikan seluruh kewajiban non-AJK lunas tanpa menjual aset utama, disarankan menambah Uang Pertanggungan (UP) Jiwa sebesar <strong>" + formatRp(m1.gap) + "</strong>.")
+                        : ("Fondasi proteksi jiwa dan likuiditas keluarga Anda telah mencukupi kebutuhan masa transisi <strong>" + m1.years + " tahun</strong>. Disarankan melakukan peninjauan berkala setiap tahun terhadap inflasi pengeluaran rumah tangga.");
+                } else if (modNum === 2) {
+                    var m2 = s.m2;
+                    bodyRowsHtml =
+                        '<div class="memo-section-box">' +
+                            '<div class="eyebrow" style="color:#0E3B2E;">ANALISIS KETAHANAN PENGHASILAN SAAT PEMULIHAN SAKIT KRITIS</div>' +
+                            '<p style="font-size:12.5px; color:#4B5563; margin-top:4px; margin-bottom:8px;">Asumsi: Tagihan medis rumah sakit dibiayai oleh Asuransi Kesehatan; simulasi ini mengukur ketahanan biaya hidup keluarga saat penghasilan berhenti.</p>' +
+                            '<table class="memo-table">' +
+                                '<thead><tr><th>Komponen Analisis</th><th style="text-align:right;">Nominal / Keterangan</th></tr></thead>' +
+                                '<tbody>' +
+                                    '<tr><td>Usia Proyeksi Risiko Sakit Kritis (' + m2.yearsToRisk + ' Tahun Lagi)</td><td class="val-col">Usia ' + m2.projAge + ' Tahun</td></tr>' +
+                                    '<tr><td>Kebutuhan Biaya Hidup Bulanan Keluarga Saat Ini</td><td class="val-col">' + formatRp(m2.livingToday) + ' / bln</td></tr>' +
+                                    '<tr><td>Daya Beli Biaya Hidup Bulanan di Usia ' + m2.projAge + ' Thn (Inflasi ' + formatDecId(m2.livingInfPct, 1) + '%/thn)</td><td class="val-col">' + formatRp(m2.monthlyAtRisk) + ' / bln</td></tr>' +
+                                    '<tr><td><strong>Total Kebutuhan Dana Hidup Selama Pemulihan (' + m2.recoveryMonths + ' Bulan)</strong></td><td class="val-col"><strong>' + formatRp(m2.totalRecoveryNeed) + '</strong></td></tr>' +
+                                    '<tr><td>Santunan Tunai Sakit Kritis (Lump-Sum) yang Sudah Dimiliki</td><td class="val-col">' + formatRp(m2.existingCI) + '</td></tr>' +
+                                    '<tr><td>Daya Tahan Santunan Saat Ini vs Target Pemulihan</td><td class="val-col">' + formatDecId(m2.runwayMonths, 1) + ' Bln dari ' + m2.recoveryMonths + ' Bln (Celah ' + formatDecId(m2.uncoveredMonths, 1) + ' Bln)</td></tr>' +
+                                    '<tr class="is-highlight-row"><td>KEKURANGAN SANTUNAN TUNAI SAKIT KRITIS (CI INCOME GAP)</td><td class="val-col">' + formatRp(m2.incomeGap) + '</td></tr>' +
+                                '</tbody>' +
+                            '</table>' +
+                        '</div>';
+
+                    recommendationCopy = m2.incomeGap > 0
+                        ? ("Meski tagihan rumah sakit dibayar oleh Asuransi Kesehatan, santunan tunai sakit kritis Anda saat ini (<strong>" + formatRp(m2.existingCI) + "</strong>) hanya mampu membiayai kebutuhan hidup keluarga selama <strong>" + formatDecId(m2.runwayMonths, 1) + " bulan</strong> di usia " + m2.projAge + " tahun, sehingga menyisakan <strong>" + formatDecId(m2.uncoveredMonths, 1) + " bulan tanpa penghasilan</strong>. Disarankan menambah santunan tunai sakit kritis sebesar <strong>" + formatRp(m2.incomeGap) + "</strong>.")
+                        : ("Santunan tunai sakit kritis Anda sebesar <strong>" + formatRp(m2.existingCI) + "</strong> telah mampu menopang seluruh biaya hidup keluarga selama <strong>" + m2.recoveryMonths + " bulan</strong> masa pemulihan pada usia " + m2.projAge + " tahun.");
+                } else if (modNum === 3) {
+                    var m3 = s.m3;
+                    bodyRowsHtml =
+                        '<div class="memo-section-box">' +
+                            '<div class="eyebrow" style="color:#0E3B2E;">PARAMETER &amp; PROYEKSI KEMANDIRIAN PENSIUN</div>' +
+                            '<table class="memo-table">' +
+                                '<thead><tr><th>Komponen Analisis</th><th style="text-align:right;">Nominal / Keterangan</th></tr></thead>' +
+                                '<tbody>' +
+                                    '<tr><td>Horizon Persiapan &amp; Durasi Pensiun</td><td class="val-col">' + m3.yearsToRetire + ' Thn Persiapan &bull; ' + m3.yearsInRetire + ' Thn Pensiun (Usia ' + m3.retireAge + '–' + m3.lifeExp + ')</td></tr>' +
+                                    '<tr><td>Gaya Hidup Bulanan Nilai Hari Ini</td><td class="val-col">' + formatRp(m3.monthlyDesired) + ' / bln</td></tr>' +
+                                    '<tr><td>Kebutuhan Bulanan Saat Pensiun (Inflasi ' + formatDecId(m3.infPct, 1) + '%/thn)</td><td class="val-col">' + formatRp(m3.monthlyAtRetire) + ' / bln</td></tr>' +
+                                    '<tr><td><strong>Total Corpus Pensiun Dibutuhkan (Growing Annuity)</strong></td><td class="val-col"><strong>' + formatRp(m3.totalCorpus) + '</strong></td></tr>' +
+                                    '<tr><td>Proyeksi Dana Pensiun Terkumpul (' + formatRp(m3.existingRetire) + ' @ ' + formatDecId(m3.invReturnPct, 1) + '%/thn)</td><td class="val-col">' + formatRp(m3.fvExisting) + '</td></tr>' +
+                                    '<tr><td>Kekurangan Dana Pensiun (Retirement Gap)</td><td class="val-col">' + formatRp(m3.gap) + '</td></tr>' +
+                                    '<tr class="is-highlight-row"><td>REKOMENDASI AKUMULASI BULANAN MULAI SEKARANG</td><td class="val-col">' + formatRp(m3.monthlySinking) + ' / bln</td></tr>' +
+                                '</tbody>' +
+                            '</table>' +
+                        '</div>';
+
+                    recommendationCopy =
+                        "Untuk mengumpulkan kekurangan dana pensiun sebesar <strong>" + formatRp(m3.gap) + "</strong> dalam <strong>" + m3.yearsToRetire + " tahun</strong> (asumsi imbal hasil " + formatDecId(m3.invReturnPct, 1) + "%/thn), disarankan menyisihkan <strong>" + formatRp(m3.monthlySinking) + " / bulan</strong> (total pokok setoran " + formatRp(m3.totalPrincipal) + " ditambah pertumbuhan bunga majemuk " + formatRp(m3.totalGrowth) + ").";
+                } else if (modNum === 4) {
+                    var m4 = s.m4;
+                    var goalRows = "";
+                    m4.goals.forEach(function (g) {
+                        if (g.isActive) {
+                            goalRows +=
+                                '<tr>' +
+                                    '<td><strong>' + escapeHtml(g.name) + '</strong> (' + g.yrs + ' thn, inflasi ' + formatDecId(g.infPct, 1) + '%)</td>' +
+                                    '<td class="val-col">' + formatRp(g.fv) + '</td>' +
+                                    '<td class="val-col">' + formatRp(g.sinking) + ' / bln</td>' +
+                                    '<td class="val-col">' + formatRp(g.shield) + '</td>' +
+                                '</tr>';
+                        }
+                    });
+                    if (!goalRows) {
+                        goalRows = '<tr><td colspan="4" style="text-align:center; color:#6B7280;">Tidak ada tujuan keuangan yang diaktifkan pada simulasi ini.</td></tr>';
+                    }
+
+                    bodyRowsHtml =
+                        '<div class="memo-section-box">' +
+                            '<div class="eyebrow" style="color:#0E3B2E;">RINCIAN PETA TUJUAN KEKAYAAN KELUARGA (' + m4.activeCount + ' TUJUAN AKTIF)</div>' +
+                            '<table class="memo-table">' +
+                                '<thead><tr><th>Tujuan Keluarga</th><th style="text-align:right;">Future Value</th><th style="text-align:right;">Sinking Fund</th><th style="text-align:right;">Dual-Shield UP</th></tr></thead>' +
+                                '<tbody>' +
+                                    goalRows +
+                                    '<tr class="is-highlight-row">' +
+                                        '<td>TOTAL GABUNGAN TUJUAN AKTIF</td>' +
+                                        '<td class="val-col">' + formatRp(m4.totalFv) + '</td>' +
+                                        '<td class="val-col">' + formatRp(m4.totalSinking) + ' / bln</td>' +
+                                        '<td class="val-col">' + formatRp(m4.totalShield) + '</td>' +
+                                    '</tr>' +
+                                '</tbody>' +
+                            '</table>' +
+                        '</div>';
+
+                    recommendationCopy =
+                        "Strategi <strong>Dual-Shield Protection</strong> memadukan akumulasi tabungan terencana sebesar <strong>" + formatRp(m4.totalSinking) + " / bulan</strong> dengan proteksi pemagar tujuan sebesar <strong>" + formatRp(m4.totalShield) + "</strong>, memastikan seluruh rencana pendidikan, hunian, dan cadangan usaha keluarga tetap terwujud tepat waktu dalam kondisi apa pun.";
+                } else if (modNum === 5) {
+                    var m5 = s.m5;
+                    bodyRowsHtml =
+                        '<div class="memo-section-box">' +
+                            '<div class="eyebrow" style="color:#0E3B2E;">ANALISIS EFISIENSI MODAL &amp; SUKSESI WARISAN TUNAI ANAK</div>' +
+                            '<table class="memo-table">' +
+                                '<thead><tr><th>Komponen Arsitektur Warisan</th><th style="text-align:right;">Nominal / Rasio</th></tr></thead>' +
+                                '<tbody>' +
+                                    '<tr><td>Target Warisan Tunai Bersih (' + m5.kids + ' Anak &times; ' + formatShortRp(m5.targetPerKid) + ')</td><td class="val-col">' + formatRp(m5.totalTarget) + '</td></tr>' +
+                                    '<tr><td>Aset Properti Bersih 85% (' + formatRp(m5.netProp) + ') + Tabungan Likuid (' + formatRp(m5.liquid) + ')</td><td class="val-col">' + formatRp(m5.netProp + m5.liquid) + '</td></tr>' +
+                                    '<tr><td><strong>Kebutuhan Warisan Tunai Bersih (Net Legacy Need)</strong></td><td class="val-col"><strong>' + formatRp(m5.netNeed) + '</strong></td></tr>' +
+                                    '<tr><td>Cara Tradisional (100% Modal Tunai Sendiri)</td><td class="val-col">' + formatRp(m5.netNeed) + ' (100,0%)</td></tr>' +
+                                    '<tr class="is-highlight-row"><td>STRATEGI ALOKASI TERSTRUKTUR AXION (10 TAHAP)</td><td class="val-col">' + formatRp(m5.axionNow.total10Yr) + ' (Cukup ' + formatDecId(m5.axionNow.pct, 1) + '%)</td></tr>' +
+                                    '<tr><td>Rencana Alokasi Tahunan &amp; Bulanan (10 Tahap)</td><td class="val-col">' + formatRp(m5.axionNow.annual) + ' / thn (' + formatRp(m5.axionNow.monthly) + ' / bln)</td></tr>' +
+                                    '<tr><td>Pelipatgandaan Nilai Warisan (Estate Multiplier)</td><td class="val-col">' + formatDecId(m5.axionNow.multiplier, 1) + 'x Lipat Modal</td></tr>' +
+                                    '<tr><td>Estimasi Alokasi Jika Menunda 5 Tahun (Usia ' + (s.clientAge + 5) + ' Thn)</td><td class="val-col">' + formatRp(m5.axionPlus5.total10Yr) + ' (+' + formatDecId(m5.cowPct, 1) + '%)</td></tr>' +
+                                '</tbody>' +
+                            '</table>' +
+                        '</div>';
+
+                    recommendationCopy = m5.netNeed > 0
+                        ? ("Melalui arsitektur suksesi AXION, Anda cukup mengalokasikan <strong>" + formatRp(m5.axionNow.annual) + " / tahun</strong> (setara <strong>" + formatRp(m5.axionNow.monthly) + " / bulan</strong>) selama 10 tahap tahunan—atau hanya <strong>" + formatDecId(m5.axionNow.pct, 1) + "%</strong> dari total warisan—untuk mengunci kepastian warisan tunai bersih <strong>" + formatRp(m5.netNeed) + "</strong> (<strong>" + formatDecId(m5.axionNow.multiplier, 1) + "x lipat</strong>) sejak hari pertama tanpa mengganggu modal kerja bisnis.")
+                        : ("Aset bersih yang Anda miliki saat ini telah memenuhi target warisan tunai keluarga sebesar <strong>" + formatRp(m5.totalTarget) + "</strong>.");
+                }
+
+                return (
+                    '<div class="a4-memo-sheet">' +
+                        '<div class="memo-header">' +
+                            '<svg style="height:42px; width:auto;" viewBox="0 0 360 115" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AX/ON">' +
+                                '<path d="M12 76L36 14H50L74 76H60L43 30L26 76H12Z" fill="#111827"/>' +
+                                '<path d="M80 14H95L112 38L129 14H144L120 45L146 76H131L112 52L93 76H78L104 45L80 14Z" fill="#111827"/>' +
+                                '<path d="M174 6H188L161 88H147L174 6Z" fill="#9A7B3E"/>' +
+                                '<path fill-rule="evenodd" clip-rule="evenodd" d="M227 12C207.67 12 192 26.7746 192 45C192 63.2254 207.67 78 227 78C246.33 78 262 63.2254 262 45C262 26.7746 246.33 12 227 12ZM227 24C214.85 24 205 33.402 205 45C205 56.598 214.85 66 227 66C239.15 66 249 56.598 249 45C249 33.402 239.15 24 227 24Z" fill="#111827"/>' +
+                                '<path d="M276 76V14H289L324 56V14H337V76H324L289 34V76H276Z" fill="#111827"/>' +
+                                '<text x="175" y="106" text-anchor="middle" fill="#0E3B2E" font-family="\'Plus Jakarta Sans\', \'Inter\', sans-serif" font-size="16" font-weight="700" letter-spacing="0.8">Where Dreams Find Home</text>' +
+                            '</svg>' +
+                            '<div style="text-align:right;">' +
+                                '<div class="eyebrow" style="color:#9A7B3E;">MEMORANDUM KONSULTASI MANDIRI</div>' +
+                                '<div style="font-family:var(--font-display); font-size:15.5px; font-weight:800; color:#111827;">' + moduleTitles[modNum] + '</div>' +
+                                '<div style="font-size:12px; color:#4B5563;">Private Wealth &amp; Family Legacy Architect</div>' +
+                            '</div>' +
+                        '</div>' +
+
+                        '<div class="memo-client-strip">' +
+                            '<div><div class="eyebrow">NAMA KLIEN</div><div style="font-family:var(--font-display); font-size:14px; font-weight:800; margin-top:2px;">' + escapeHtml(s.clientName) + '</div></div>' +
+                            '<div><div class="eyebrow">USIA SAAT INI</div><div class="num" style="font-family:var(--font-display); font-size:14px; font-weight:800; margin-top:2px;">' + s.clientAge + ' Tahun</div></div>' +
+                            '<div><div class="eyebrow">KONSULTAN AXION</div><div style="font-family:var(--font-display); font-size:14px; font-weight:800; color:#0E3B2E; margin-top:2px;">' + escapeHtml(s.advisorName) + '</div></div>' +
+                            '<div><div class="eyebrow">TANGGAL SESI</div><div class="num" style="font-family:var(--font-display); font-size:14px; font-weight:800; margin-top:2px;">' + escapeHtml(s.sessionDate) + '</div></div>' +
+                        '</div>' +
+
+                        bodyRowsHtml +
+
+                        '<div class="memo-recommendation-box">' +
+                            '<div class="eyebrow" style="color:#7C612D; margin-bottom:4px;">REKOMENDASI EKSEKUTIF PERENCANAAN KEUANGAN</div>' +
+                            '<div style="font-size:13.5px; line-height:1.55; color:#111827;">' + recommendationCopy + '</div>' +
+                        '</div>' +
+
+                        '<div class="memo-signatures">' +
+                            '<div class="memo-sig-card">' +
+                                '<div class="eyebrow">DISIAPKAN OLEH KONSULTAN</div>' +
+                                '<div class="memo-sig-space"></div>' +
+                                '<div style="font-family:var(--font-display); font-size:13.5px; font-weight:800;">' + escapeHtml(s.advisorName) + '</div>' +
+                                '<div style="font-size:11.5px; color:#4B5563;">AXION Private Wealth Advisory</div>' +
+                            '</div>' +
+                            '<div class="memo-sig-card">' +
+                                '<div class="eyebrow">DITERIMA OLEH CALON NASABAH</div>' +
+                                '<div class="memo-sig-space"></div>' +
+                                '<div style="font-family:var(--font-display); font-size:13.5px; font-weight:800;">' + escapeHtml(s.clientName) + '</div>' +
+                                '<div style="font-size:11.5px; color:#4B5563;">Peserta Sesi Konsultasi</div>' +
+                            '</div>' +
+                        '</div>' +
+
+                        '<div class="memo-footer">' +
+                            '<span><strong>AXION</strong> — Private Wealth &amp; Family Legacy Architect</span>' +
+                            '<span>Dokumen simulasi perencanaan keuangan mandiri &bull; Bersifat rahasia</span>' +
+                        '</div>' +
+                    '</div>'
+                );
+            }
+
+            function syncPrintMount(modNum) {
+                var mount = document.getElementById("printMemoMount");
+                if (mount) {
+                    mount.innerHTML = buildSingleModuleMemoHtml(modNum);
+                }
+            }
+
+            window.printSingleModule = function (modNum) {
+                syncPrintMount(modNum);
+                window.print();
+            };
+
+            window.openSingleModuleModal = function (modNum) {
+                var modalTitles = {
+                    1: "Memorandum Modul 01 — Keberlanjutan Keluarga",
+                    2: "Memorandum Modul 02 — Ketahanan Penghasilan Sakit Kritis",
+                    3: "Memorandum Modul 03 — Kemandirian Pensiun",
+                    4: "Memorandum Modul 04 — Peta Tujuan Keluarga",
+                    5: "Memorandum Modul 05 — Suksesi & Warisan Anak"
+                };
+                var memoHtml = buildSingleModuleMemoHtml(modNum);
+                document.getElementById("memoModalHeading").textContent = modalTitles[modNum] || "Memorandum Eksekutif";
+                document.getElementById("memoModalBody").innerHTML = memoHtml;
+                syncPrintMount(modNum);
+                document.getElementById("memoModalBackdrop").classList.add("is-open");
+            };
+
+            window.closeSingleModuleModal = function () {
+                document.getElementById("memoModalBackdrop").classList.remove("is-open");
+            };
+
+            /* ==========================================================================
+               DEDICATED SINGLE-MODULE WHATSAPP SUMMARY COPY
+               ========================================================================== */
+            window.copySingleModuleWhatsApp = function (modNum) {
+                var s = latestState;
+                if (!s || !s.m1) return;
+
+                var lines = [
+                    "*AXION — PRIVATE WEALTH & FAMILY LEGACY ARCHITECT*",
+                    "Klien: *" + s.clientName + "* (Usia *" + s.clientAge + " Tahun*)",
+                    "Konsultan: *" + s.advisorName + "* (" + s.sessionDate + ")",
+                    "----------------------------------------"
+                ];
+
+                if (modNum === 1) {
+                    var m1 = s.m1;
+                    lines.push(
+                        "*01. KEBERLANJUTAN KELUARGA*",
+                        "• Biaya Hidup Bulanan: " + formatRp(m1.living) + "/bln (Transisi " + m1.years + " Thn, Inflasi " + formatDecId(m1.infPct, 1) + "%)",
+                        "• Total Kebutuhan Dana: " + formatRp(m1.totalNeed),
+                        "• Proteksi & Likuid Tersedia: " + formatRp(m1.totalAvail) + " (Runway *" + formatDecId(m1.runwayMonths, 1) + " bln*)",
+                        "• *Rekomendasi UP Jiwa Baru*: *" + formatRp(m1.gap) + "*"
+                    );
+                } else if (modNum === 2) {
+                    var m2 = s.m2;
+                    lines.push(
+                        "*02. KETAHANAN PENGHASILAN SAAT SAKIT KRITIS (USIA " + m2.projAge + ")*",
+                        "_(Asumsi tagihan RS dibiayai Asuransi Kesehatan)_",
+                        "• Biaya Hidup Bulanan: " + formatRp(m2.livingToday) + " hari ini → *" + formatRp(m2.monthlyAtRisk) + "/bln* di usia " + m2.projAge + " thn",
+                        "• Total Kebutuhan Dana Hidup (" + m2.recoveryMonths + " Bln Pemulihan): *" + formatRp(m2.totalRecoveryNeed) + "*",
+                        "• Santunan Tunai Kritis Dimiliki: " + formatRp(m2.existingCI) + " (Bertahan *" + formatDecId(m2.runwayMonths, 1) + " bln* | Celah *" + formatDecId(m2.uncoveredMonths, 1) + " bln*)",
+                        "• *Kekurangan Santunan Tunai (CI Income Gap)*: *" + formatRp(m2.incomeGap) + "*"
+                    );
+                } else if (modNum === 3) {
+                    var m3 = s.m3;
+                    lines.push(
+                        "*03. KEMANDIRIAN PENSIUN (USIA " + m3.retireAge + "–" + m3.lifeExp + ")*",
+                        "• Gaya Hidup Bulanan: " + formatRp(m3.monthlyDesired) + " hari ini → *" + formatRp(m3.monthlyAtRetire) + "/bln* saat pensiun",
+                        "• Total Corpus Pensiun Dibutuhkan: " + formatRp(m3.totalCorpus),
+                        "• Kekurangan Dana Pensiun: " + formatRp(m3.gap),
+                        "• *Rekomendasi Akumulasi Bulanan*: *" + formatRp(m3.monthlySinking) + " / bln* (selama " + m3.yearsToRetire + " thn)"
+                    );
+                } else if (modNum === 4) {
+                    var m4 = s.m4;
+                    lines.push("*04. PETA TUJUAN KELUARGA (" + m4.activeCount + " TUJUAN AKTIF)*");
+                    m4.goals.forEach(function (g) {
+                        if (g.isActive) {
+                            lines.push("• " + g.name + " (" + g.yrs + " thn): FV " + formatShortRp(g.fv) + " | Sisihan *" + formatShortRp(g.sinking) + "/bln*");
+                        }
+                    });
+                    lines.push(
+                        "• Total Future Value Target: *" + formatRp(m4.totalFv) + "*",
+                        "• Total Monthly Sinking Fund: *" + formatRp(m4.totalSinking) + " / bln*",
+                        "• Dual-Shield Protection UP: *" + formatRp(m4.totalShield) + "*"
+                    );
+                } else if (modNum === 5) {
+                    var m5 = s.m5;
+                    lines.push(
+                        "*05. SUKSESI & WARISAN ANAK (" + m5.kids + " ANAK)*",
+                        "• Total Target Warisan Keluarga: " + formatRp(m5.totalTarget),
+                        "• Kebutuhan Warisan Tunai Bersih: *" + formatRp(m5.netNeed) + "*",
+                        "• *Strategi Alokasi AXION (10 Tahap)*: *" + formatRp(m5.axionNow.total10Yr) + "* (Cukup *" + formatDecId(m5.axionNow.pct, 1) + "%* / *" + formatDecId(m5.axionNow.multiplier, 1) + "x Lipat*)",
+                        "• Rencana Alokasi: *" + formatRp(m5.axionNow.annual) + " / thn* (" + formatRp(m5.axionNow.monthly) + " / bln)",
+                        "• Biaya Menunda 5 Tahun: +" + formatRp(m5.cowDiff) + " (+" + formatDecId(m5.cowPct, 1) + "%)"
+                    );
+                }
+
+                lines.push(
+                    "----------------------------------------",
+                    "_AXION Private Wealth Advisory — Where Dreams Find Home_"
+                );
+
+                var ta = document.createElement("textarea");
+                ta.value = lines.join("\n");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+
+                try {
+                    document.execCommand("copy");
+                    showToast("Ringkasan Modul 0" + modNum + " berhasil disalin untuk WhatsApp.");
+                } catch (err) {
+                    showToast("Gagal menyalin ringkasan.");
+                }
+                document.body.removeChild(ta);
+            };
+
+            /* ==========================================================================
+               RETINA HTML5 CANVAS CHART 1: CRITICAL ILLNESS INCOME RUNWAY EROSION
+               Bars = Projected Recovery Living Cost Needs (+5, +10, +15, +20 yrs)
+               Horizontal Reference Line = Existing CI Lump-Sum Coverage
+               ========================================================================== */
+            function updateCIReadout(idx) {
+                var item = ciBars[idx];
+                if (!item) return;
+                document.getElementById("ciReadoutTitle").textContent =
+                    "Proyeksi +" + item.yr + " Tahun (Usia " + item.ageAtYr + " Thn)";
+                document.getElementById("ciReadoutDetail").textContent =
+                    "Kebutuhan: " + formatShortRp(item.need) +
+                    " | Santunan Bertahan: " + formatDecId(item.runwayMonths, 1) +
+                    " Bln (Celah " + formatDecId(item.gapMonths, 1) + " Bln)";
+            }
+
+            function drawCIChart() {
+                var canvas = document.getElementById("ciChartCanvas");
+                if (!canvas || !canvas.getContext || ciBars.length === 0) return;
+
+                var rect = canvas.parentElement.getBoundingClientRect();
+                var width = Math.max(260, rect.width || 600);
+                var height = Math.max(210, rect.height || 270);
+                var dpr = window.devicePixelRatio || 1;
+
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+
+                var ctx = canvas.getContext("2d");
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, width, height);
+
+                var existingCI = ciBars[0].existingCI || 0;
+                var maxVal = Math.max(100000000, existingCI);
+                ciBars.forEach(function (b) { if (b.need > maxVal) maxVal = b.need; });
+                var ceiling = maxVal * 1.28;
+
+                var isNarrow = width < 480;
+                var padLeft = isNarrow ? 66 : 82;
+                var padRight = 16;
+                var padTop = 34;
+                var padBottom = 48;
+                var plotW = width - padLeft - padRight;
+                var plotH = height - padTop - padBottom;
+
+                // Legend top-left
+                ctx.font = "600 11.5px 'Inter', sans-serif";
+                ctx.textAlign = "left";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#0E3B2E";
+                ctx.fillRect(padLeft, 10, 12, 12);
+                ctx.fillStyle = "#111827";
+                ctx.fillText("Kebutuhan Dana Hidup Pemulihan", padLeft + 17, 16);
+
+                if (!isNarrow) {
+                    ctx.strokeStyle = "#9A7B3E";
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([5, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft + 225, 16);
+                    ctx.lineTo(padLeft + 247, 16);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = "#7C612D";
+                    ctx.fillText("Santunan Tunai Saat Ini", padLeft + 253, 16);
+                }
+
+                // Horizontal Gridlines & Y-Axis
+                ctx.font = "600 12px 'Inter', sans-serif";
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+
+                for (var g = 0; g <= 3; g++) {
+                    var ratio = g / 3;
+                    var y = padTop + plotH - (ratio * plotH);
+                    ctx.strokeStyle = g === 0 ? "#D4CEC0" : "#E5E0D5";
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft, y);
+                    ctx.lineTo(width - padRight, y);
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#4B5563";
+                    ctx.fillText(formatShortRp(ceiling * ratio), padLeft - 8, y);
+                }
+
+                // Draw Bars for Projected Recovery Living Cost Needs
+                var slotW = plotW / ciBars.length;
+                var barW = Math.min(66, slotW * 0.54);
+
+                for (var i = 0; i < ciBars.length; i++) {
+                    var bar = ciBars[i];
+                    var cx = padLeft + slotW * (i + 0.5);
+                    var barH = Math.max(6, (bar.need / ceiling) * plotH);
+                    var topY = padTop + plotH - barH;
+                    var leftX = cx - barW / 2;
+
+                    bar.hitLeft = cx - slotW * 0.48;
+                    bar.hitRight = cx + slotW * 0.48;
+
+                    var isSelected = (i === activeCIBarIdx);
+                    if (isSelected) {
+                        ctx.fillStyle = "rgba(14, 59, 46, 0.06)";
+                        ctx.fillRect(cx - slotW * 0.45, padTop - 2, slotW * 0.9, plotH + 2);
+                    }
+
+                    ctx.fillStyle = isSelected ? "#0E3B2E" : "#165946";
+                    var r = Math.min(8, barH / 2);
+                    ctx.beginPath();
+                    ctx.moveTo(leftX, padTop + plotH);
+                    ctx.lineTo(leftX, topY + r);
+                    ctx.quadraticCurveTo(leftX, topY, leftX + r, topY);
+                    ctx.lineTo(leftX + barW - r, topY);
+                    ctx.quadraticCurveTo(leftX + barW, topY, leftX + barW, topY + r);
+                    ctx.lineTo(leftX + barW, padTop + plotH);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    if (isSelected) {
+                        ctx.strokeStyle = "#111827";
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+
+                    // Value label above bar
+                    ctx.font = "700 12px 'Plus Jakarta Sans', 'Inter', sans-serif";
+                    ctx.fillStyle = isSelected ? "#0E3B2E" : "#111827";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "bottom";
+                    ctx.fillText(formatShortRp(bar.need), cx, Math.max(padTop + 12, topY - 5));
+
+                    // X-axis label (+5 Thn & Runway months)
+                    ctx.font = "700 12.5px 'Plus Jakarta Sans', 'Inter', sans-serif";
+                    ctx.fillStyle = isSelected ? "#0E3B2E" : "#111827";
+                    ctx.textBaseline = "top";
+                    ctx.fillText(bar.label + " (Usia " + bar.ageAtYr + ")", cx, padTop + plotH + 9);
+
+                    ctx.font = "700 11px 'Inter', sans-serif";
+                    ctx.fillStyle = "#7C612D";
+                    ctx.fillText("Tahan " + formatDecId(bar.runwayMonths, 1) + " bln", cx, padTop + plotH + 27);
+                }
+
+                // Draw Horizontal Reference Line for Existing CI Lump-Sum Coverage
+                if (existingCI > 0) {
+                    var lineY = padTop + plotH - ((existingCI / ceiling) * plotH);
+                    ctx.save();
+                    ctx.strokeStyle = "#9A7B3E";
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft, lineY);
+                    ctx.lineTo(width - padRight, lineY);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Pill label on right side of line
+                    var tagText = "Santunan: " + formatShortRp(existingCI);
+                    ctx.font = "700 11px 'Plus Jakarta Sans', 'Inter', sans-serif";
+                    var tagW = ctx.measureText(tagText).width + 14;
+                    var tagX = width - padRight - tagW - 4;
+                    var tagY = Math.max(padTop + 2, lineY - 22);
+
+                    ctx.fillStyle = "#FAF6EE";
+                    ctx.strokeStyle = "#9A7B3E";
+                    ctx.lineWidth = 1.2;
+                    ctx.fillRect(tagX, tagY, tagW, 18);
+                    ctx.strokeRect(tagX, tagY, tagW, 18);
+
+                    ctx.fillStyle = "#7C612D";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(tagText, tagX + tagW / 2, tagY + 9);
+                    ctx.restore();
+                }
+            }
+
+            /* ==========================================================================
+               RETINA HTML5 CANVAS CHART 2: LEGACY COMPARISON (MODULE 05)
+               ========================================================================== */
+            function updateLegacyReadout(idx) {
+                var item = legacyBars[idx];
+                if (!item) return;
+                document.getElementById("legacyReadoutTitle").textContent = item.title;
+                document.getElementById("legacyReadoutDetail").textContent = item.detail;
+            }
+
+            function drawLegacyChart() {
+                var canvas = document.getElementById("legacyChartCanvas");
+                if (!canvas || !canvas.getContext || legacyBars.length === 0) return;
+
+                var rect = canvas.parentElement.getBoundingClientRect();
+                var width = Math.max(260, rect.width || 600);
+                var height = Math.max(210, rect.height || 270);
+                var dpr = window.devicePixelRatio || 1;
+
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+
+                var ctx = canvas.getContext("2d");
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, width, height);
+
+                var maxVal = 100000000;
+                legacyBars.forEach(function (b) { if (b.val > maxVal) maxVal = b.val; });
+                var ceiling = maxVal * 1.25;
+
+                var isNarrow = width < 480;
+                var padLeft = isNarrow ? 66 : 82;
+                var padRight = 16;
+                var padTop = 28;
+                var padBottom = 48;
+                var plotW = width - padLeft - padRight;
+                var plotH = height - padTop - padBottom;
+
+                ctx.font = "600 12px 'Inter', sans-serif";
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+
+                for (var g = 0; g <= 3; g++) {
+                    var ratio = g / 3;
+                    var y = padTop + plotH - (ratio * plotH);
+                    ctx.strokeStyle = g === 0 ? "#D4CEC0" : "#E5E0D5";
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft, y);
+                    ctx.lineTo(width - padRight, y);
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#4B5563";
+                    ctx.fillText(formatShortRp(ceiling * ratio), padLeft - 8, y);
+                }
+
+                var slotW = plotW / legacyBars.length;
+                var barW = Math.min(76, slotW * 0.48);
+
+                for (var i = 0; i < legacyBars.length; i++) {
+                    var bar = legacyBars[i];
+                    var cx = padLeft + slotW * (i + 0.5);
+                    var barH = bar.val > 0 ? Math.max(6, (bar.val / ceiling) * plotH) : 3;
+                    var topY = padTop + plotH - barH;
+                    var leftX = cx - barW / 2;
+
+                    bar.hitLeft = cx - slotW * 0.48;
+                    bar.hitRight = cx + slotW * 0.48;
+
+                    var isSelected = (i === activeLegacyBarIdx);
+                    if (isSelected) {
+                        ctx.fillStyle = "rgba(17, 24, 39, 0.045)";
+                        ctx.fillRect(cx - slotW * 0.45, padTop - 4, slotW * 0.9, plotH + 4);
+                    }
+
+                    ctx.fillStyle = bar.color;
+                    var r = Math.min(8, barH / 2);
+                    ctx.beginPath();
+                    ctx.moveTo(leftX, padTop + plotH);
+                    ctx.lineTo(leftX, topY + r);
+                    ctx.quadraticCurveTo(leftX, topY, leftX + r, topY);
+                    ctx.lineTo(leftX + barW - r, topY);
+                    ctx.quadraticCurveTo(leftX + barW, topY, leftX + barW, topY + r);
+                    ctx.lineTo(leftX + barW, padTop + plotH);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    if (isSelected) {
+                        ctx.strokeStyle = "#111827";
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+
+                    ctx.font = "700 12.5px 'Plus Jakarta Sans', 'Inter', sans-serif";
+                    ctx.fillStyle = "#111827";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "bottom";
+                    ctx.fillText(formatShortRp(bar.val), cx, Math.max(padTop + 12, topY - 6));
+
+                    ctx.font = "700 " + (isNarrow ? "11.5px" : "12.5px") + " 'Plus Jakarta Sans', 'Inter', sans-serif";
+                    ctx.fillStyle = isSelected ? "#0E3B2E" : "#111827";
+                    ctx.textBaseline = "top";
+                    var shortTitle = isNarrow ? bar.title.replace(" (10 Tahap)", "") : bar.title;
+                    ctx.fillText(shortTitle, cx, padTop + plotH + 9);
+
+                    ctx.font = "600 11.5px 'Inter', sans-serif";
+                    ctx.fillStyle = "#4B5563";
+                    ctx.fillText(bar.sub, cx, padTop + plotH + 27);
+                }
+            }
+
+            function bindCanvasInteractions(canvasId, getBarsFn, setIdxFn, updateReadoutFn, drawFn) {
+                var canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+
+                function hitTest(clientX) {
+                    var rect = canvas.getBoundingClientRect();
+                    var x = clientX - rect.left;
+                    var bars = getBarsFn();
+                    for (var i = 0; i < bars.length; i++) {
+                        if (x >= bars[i].hitLeft && x <= bars[i].hitRight) return i;
+                    }
+                    return -1;
+                }
+
+                canvas.addEventListener("mousemove", function (e) {
+                    var idx = hitTest(e.clientX);
+                    if (idx >= 0) {
+                        setIdxFn(idx);
+                        updateReadoutFn(idx);
+                        drawFn();
+                    }
+                });
+
+                canvas.addEventListener("click", function (e) {
+                    var idx = hitTest(e.clientX);
+                    if (idx >= 0) {
+                        setIdxFn(idx);
+                        updateReadoutFn(idx);
+                        drawFn();
+                    }
+                });
+
+                canvas.addEventListener("touchstart", function (e) {
+                    if (e.touches && e.touches[0]) {
+                        var idx = hitTest(e.touches[0].clientX);
+                        if (idx >= 0) {
+                            setIdxFn(idx);
+                            updateReadoutFn(idx);
+                            drawFn();
+                        }
+                    }
+                }, { passive: true });
+            }
+
+            /* ==========================================================================
+               DATE HELPER, TOAST & RESET DEFAULTS
+               ========================================================================== */
+            function getTodayIndonesian() {
+                return new Date().toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+            }
+
+            function showToast(msg) {
+                var toast = document.getElementById("toastBanner");
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add("is-visible");
+                setTimeout(function () {
+                    toast.classList.remove("is-visible");
+                }, 2600);
+            }
+
+            window.resetAllDefaults = function () {
+                document.getElementById("clientName").value = "Bapak Andi Pratama";
+                document.getElementById("clientAge").value = "35";
+                document.getElementById("advisorName").value = "Konsultan AXION";
+
+                // Module 01 defaults
+                setCurrencyVal("m1Living", 15000000);
+                document.getElementById("m1Years").value = "5";
+                document.getElementById("m1Inf").value = "5.5";
+                setCurrencyVal("m1Debt", 0);
+                setCurrencyVal("m1ExistingLife", 500000000);
+                setCurrencyVal("m1Liquid", 150000000);
+
+                // Module 02 defaults
+                document.getElementById("m2ProjAge").value = "50";
+                document.getElementById("m2RecoveryMonths").value = "24";
+                setCurrencyVal("m2LivingToday", 15000000);
+                document.getElementById("m2LivingInf").value = "5.5";
+                setCurrencyVal("m2ExistingCI", 250000000);
+
+                // Module 03 defaults
+                document.getElementById("m3RetireAge").value = "60";
+                document.getElementById("m3LifeExp").value = "80";
+                setCurrencyVal("m3MonthlyDesired", 15000000);
+                setCurrencyVal("m3ExistingRetire", 100000000);
+                document.getElementById("m3InvReturn").value = "7";
+                document.getElementById("m3Inf").value = "5.5";
+
+                // Module 04 defaults
+                document.getElementById("g1Active").checked = true;
+                document.getElementById("g1Years").value = "12";
+                document.getElementById("g1Inf").value = "8.5";
+                setCurrencyVal("g1Amount", 500000000);
+                setCurrencyVal("g1Existing", 50000000);
+
+                document.getElementById("g2Active").checked = true;
+                document.getElementById("g2Years").value = "8";
+                document.getElementById("g2Inf").value = "5.5";
+                setCurrencyVal("g2Amount", 400000000);
+                setCurrencyVal("g2Existing", 0);
+
+                document.getElementById("g3Active").checked = true;
+                document.getElementById("g3Years").value = "10";
+                document.getElementById("g3Inf").value = "5.5";
+                setCurrencyVal("g3Amount", 300000000);
+                setCurrencyVal("g3Existing", 0);
+
+                // Module 05 defaults
+                document.getElementById("m5Kids").value = "2";
+                setCurrencyVal("m5TargetPerKid", 1000000000);
+                setCurrencyVal("m5NonLiquid", 0);
+                setCurrencyVal("m5Liquid", 0);
+
+                activeCIBarIdx = 2;
+                activeLegacyBarIdx = 0;
+
+                window.recalculateAll();
+                showToast("Seluruh parameter dikembalikan ke pengaturan awal.");
+            };
+
+            /* ==========================================================================
+               BOOTSTRAP ON LOAD
+               ========================================================================== */
+            function initApp() {
+                bindCanvasInteractions(
+                    "ciChartCanvas",
+                    function () { return ciBars; },
+                    function (i) { activeCIBarIdx = i; },
+                    updateCIReadout,
+                    drawCIChart
+                );
+
+                bindCanvasInteractions(
+                    "legacyChartCanvas",
+                    function () { return legacyBars; },
+                    function (i) { activeLegacyBarIdx = i; },
+                    updateLegacyReadout,
+                    drawLegacyChart
+                );
+
+                if (typeof ResizeObserver !== "undefined") {
+                    var ro = new ResizeObserver(function () {
+                        drawCIChart();
+                        drawLegacyChart();
+                    });
+                    var c1 = document.getElementById("ciChartCanvas");
+                    var c2 = document.getElementById("legacyChartCanvas");
+                    if (c1 && c1.parentElement) ro.observe(c1.parentElement);
+                    if (c2 && c2.parentElement) ro.observe(c2.parentElement);
+                } else {
+                    window.addEventListener("resize", function () {
+                        drawCIChart();
+                        drawLegacyChart();
+                    });
+                }
+
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") {
+                        window.closeSingleModuleModal();
+                    }
+                });
+
+                window.recalculateAll();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
